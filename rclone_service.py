@@ -107,3 +107,8 @@ def terminate_active() -> None:
     if _active_process is not None:
         _active_process.terminate()
         _active_process = None
+
+
+def supports_bisync() -> bool:
+    code, _, _ = run_cmd([RCLONE_BIN, "bisync", "-h"])
+    return code == 0
