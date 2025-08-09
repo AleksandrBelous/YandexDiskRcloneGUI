@@ -1,7 +1,7 @@
 import os
 import shlex
 import subprocess
-from typing import List, Optional, Tuple
+from typing import List, Optional, Tuple, Callable
 
 RCLONE_BIN = os.environ.get("RCLONE_BIN", "rclone")
 
@@ -50,16 +50,26 @@ def lsf(remote: str, path: str, dirs_only: bool = False) -> Tuple[int, List[str]
     args = [RCLONE_BIN, "lsf", target]
     if dirs_only:
         args.append("--dirs-only")
-    args += ["--format", "ps" if not dirs_only else "p"]
+    # Always return only path names (with '/' for directories)
+    args += ["--format", "p"]
     code, out, err = run_cmd(args)
-    items = [x.strip().rstrip("/") for x in out.splitlines() if x.strip()] if dirs_only else out.splitlines()
+    items = [x.strip() for x in out.splitlines() if x.strip()]
     return code, items, err
 
 
 _active_process: Optional[RcloneProcess] = None
 
 
-def bisync(path1: str, path2: str, *, dry_run: bool = False, resync: bool = False, extra_args: Optional[List[str]] = None, log_consumer=None) -> RcloneProcess:
+def bisync(
+    path1: str,
+    path2: str,
+    *,
+    dry_run: bool = False,
+    resync: bool = False,
+    extra_args: Optional[List[str]] = None,
+    log_consumer=None,
+    completion_callback: Optional[Callable[[int], None]] = None,
+) -> RcloneProcess:
     global _active_process
     args: List[str] = [RCLONE_BIN, "bisync", path1, path2, "-vv", "--stats-one-line"]
     if dry_run:
@@ -71,6 +81,13 @@ def bisync(path1: str, path2: str, *, dry_run: bool = False, resync: bool = Fals
     pop = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     proc = RcloneProcess(pop)
     _active_process = proc
+
+    def _finish(rc: int):
+        if completion_callback is not None:
+            try:
+                completion_callback(rc)
+            except Exception:
+                pass
 
     if log_consumer is not None and pop.stdout is not None:
         # Неформально: вызываем колбек по мере поступления строк
@@ -87,6 +104,7 @@ def bisync(path1: str, path2: str, *, dry_run: bool = False, resync: bool = Fals
                     log_consumer(f"\n[exit code {rc}]\n")
                 except Exception:
                     pass
+                _finish(rc)
                 try:
                     log_consumer(None)  # sentinel для завершения
                 except Exception:
@@ -98,6 +116,13 @@ def bisync(path1: str, path2: str, *, dry_run: bool = False, resync: bool = Fals
                     pass
         import threading
         threading.Thread(target=_drain, daemon=True).start()
+    else:
+        # без логов просто дождёмся в фоне
+        def _wait():
+            rc = pop.wait()
+            _finish(rc)
+        import threading
+        threading.Thread(target=_wait, daemon=True).start()
 
     return proc
 

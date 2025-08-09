@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Rclone GUI for Yandex Disk (Linux-friendly, works on BlackArch/Arch)
+Rclone GUI (Linux-friendly, works on BlackArch/Arch)
 
 Features in this first cut:
-- Detect or create the rclone remote (defaults to "yandex_disk").
-- Browse remote folders (Yandex Disk) and choose specific subfolders to sync.
+- Detect or create rclone remotes.
+- Browse remote folders and choose specific subfolders to sync.
 - Pick local target folders for each selected remote folder.
 - Maintain a list of sync "pairs" (remote->local).
 - Preview (dry-run) what will change before applying (per pair or for all).
@@ -36,6 +36,8 @@ import tkinter as tk
 from dataclasses import dataclass
 from tkinter import ttk, filedialog, messagebox
 from typing import List, Tuple, Optional, Dict, Any
+from pathlib import Path
+from tkinter import simpledialog
 
 # New modules for persistence and rclone wrappers
 import config_manager
@@ -58,13 +60,13 @@ I18N: Dict[str, Dict[str, str]] = {
         "file_detect_rclone_conf": "Detect rclone.conf",
         "file_save_log": "Save log…",
         "file_quit": "Quit",
-        "tools_create_remote": "Create remote 'yandex_disk' (wizard)",
+        "tools_create_remote": "Create remote (wizard)",
         "tools_list_select": "List/Select remotes…",
         "tools_set_default": "Set default remote (app)…",
         "help_quick": "Quick Help",
         "lang_ru": "Русский",
         "lang_en": "English",
-        "frame_remote": "Remote browser (Yandex Disk)",
+        "frame_remote": "Remote browser",
         "frame_pairs": "Build sync pairs (remote ↔ local)",
         "frame_selected": "Selected sync pairs",
         "frame_opts": "Extra rclone options",
@@ -90,12 +92,12 @@ I18N: Dict[str, Dict[str, str]] = {
         "act_sync_all": "Sync ALL now",
         "act_stop": "Stop",
         "tip_title": "Hint",
-        "tip_remote": "Select an rclone remote. Use Tools → List/Select to pick one. Example: yandex_disk.",
+        "tip_remote": "Select an rclone remote. Use Tools → List/Select to pick one. Example: myremote.",
         "tip_path": "Browse inside the remote. Click List to load contents, Up to go one level up. Example: Photos/2024.",
         "tip_local": "Choose a local folder to sync with the selected remote path. Example: ~/YandexDisk/Photos.",
         "tip_choose": "Open a directory picker to choose local target. Example: select ~/YandexDisk.",
         "tip_create_folder": "Create the local target folder if it doesn't exist. Example: make ~/YandexDisk/Docs.",
-        "tip_add_pair": "Add a sync pair: current remote path ↔ local folder. Example: yandex_disk:Docs ↔ ~/YandexDisk/Docs.",
+        "tip_add_pair": "Add a sync pair: current remote path ↔ local folder. Example: myremote:Docs ↔ ~/YandexDisk/Docs.",
         "tip_pairs": "Right-click a pair for actions: Preview (dry-run), Init (--resync), Sync (real), Remove.",
         "tip_include": "Include pattern for rclone filters (e.g., *.jpg or Docs/**).",
         "tip_exclude": "Exclude pattern for rclone filters (e.g., *.tmp or Cache/**).",
@@ -113,6 +115,11 @@ I18N: Dict[str, Dict[str, str]] = {
         "tip_sync": "Run real rclone bisync to synchronize changes both ways.",
         "tip_stop": "Request to stop the currently running rclone process.",
         "quick_help": """Top: choose remote and path (List/Up).\nMiddle: choose Local target, then Add pair.\nPairs: right-click actions.\nOptions: filters and performance.\nFile → Save log. Tools → Create/List remotes.""",
+        "btn_select": "Select",
+        "tip_select": "Select the highlighted entry: folder or file path will be placed in Path.",
+        "ctx_use_folder": "Add folder to path",
+        "ctx_include_file": "Add file to path",
+        "btn_reset": "Reset",
     },
     "ru": {
         "title": "Rclone Yandex Disk – выборочная двусторонняя синхронизация",
@@ -124,13 +131,13 @@ I18N: Dict[str, Dict[str, str]] = {
         "file_detect_rclone_conf": "Путь к rclone.conf",
         "file_save_log": "Сохранить лог…",
         "file_quit": "Выход",
-        "tools_create_remote": "Создать remote 'yandex_disk' (мастер)",
+        "tools_create_remote": "Создать remote (мастер)",
         "tools_list_select": "Список/выбор remote…",
         "tools_set_default": "Сделать remote по умолчанию…",
         "help_quick": "Краткая справка",
         "lang_ru": "Русский",
         "lang_en": "English",
-        "frame_remote": "Обозреватель удалённого (Yandex Disk)",
+        "frame_remote": "Обозреватель удалённого хранилища",
         "frame_pairs": "Сборка пар синхронизации (удалённый ↔ локальный)",
         "frame_selected": "Выбранные пары",
         "frame_opts": "Дополнительные опции rclone",
@@ -156,12 +163,12 @@ I18N: Dict[str, Dict[str, str]] = {
         "act_sync_all": "Синхронизировать (все)",
         "act_stop": "Остановить",
         "tip_title": "Подсказка",
-        "tip_remote": "Выберите remote rclone. Меню Инструменты → Список/выбор — для смены. Пример: yandex_disk.",
+        "tip_remote": "Выберите remote rclone. Меню Инструменты → Список/выбор — для смены. Пример: myremote.",
         "tip_path": "Переход по каталогу внутри удалённого. Нажмите Показать для загрузки, Вверх — на уровень выше. Пример: Photos/2024.",
         "tip_local": "Укажите локальную папку для синхронизации с выбранным путём в облаке. Пример: ~/YandexDisk/Photos.",
         "tip_choose": "Открыть диалог выбора локальной папки. Пример: выбрать ~/YandexDisk.",
         "tip_create_folder": "Создать локальную папку, если она отсутствует. Пример: ~/YandexDisk/Docs.",
-        "tip_add_pair": "Добавить пару синхронизации: текущий путь в облаке ↔ локальная папка. Пример: yandex_disk:Docs ↔ ~/YandexDisk/Docs.",
+        "tip_add_pair": "Добавить пару синхронизации: текущий путь в облаке ↔ локальная папка. Пример: myremote:Docs ↔ ~/YandexDisk/Docs.",
         "tip_pairs": "ПКМ по паре: Предпросмотр (dry-run), Инициализация (--resync), Синхронизация (реально), Удалить.",
         "tip_include": "Шаблон включения для фильтров (например, *.jpg или Docs/**).",
         "tip_exclude": "Шаблон исключения для фильтров (например, *.tmp или Cache/**).",
@@ -179,13 +186,18 @@ I18N: Dict[str, Dict[str, str]] = {
         "tip_sync": "Выполнить реальный rclone bisync для двусторонней синхронизации.",
         "tip_stop": "Запросить остановку текущего процесса rclone.",
         "quick_help": """Вверху: выбор удалённого и пути (Показать/Вверх).\nСередина: выберите локальную папку и добавьте пару.\nПары: ПКМ для действий.\nОпции: фильтры и производительность.\nФайл → Сохранить лог. Инструменты → Создать/Список remotes.""",
+        "btn_select": "Выбрать",
+        "tip_select": "Выбрать выделенный элемент: путь до папки или файла будет подставлен в поле Путь.",
+        "ctx_use_folder": "Добавить папку в Путь",
+        "ctx_include_file": "Добавить файл в Путь",
+        "btn_reset": "Сброс",
     }
 }
 
 # ---------------------------- Utilities ----------------------------
 
 RCLONE_BIN = os.environ.get("RCLONE_BIN", "rclone")
-DEFAULT_REMOTE_NAME = os.environ.get("RCLONE_REMOTE", "yandex_disk")
+DEFAULT_REMOTE_NAME = os.environ.get("RCLONE_REMOTE", "")
 
 
 def run_cmd(args: List[str], capture: bool = True, cwd: Optional[str] = None, env: Optional[dict] = None) -> Tuple[
@@ -270,23 +282,64 @@ class SyncPair:
         rp = self.remote_path or "/"
         return f"{self.remote}:{rp}  ↔  {self.local_path}"
 
+    def key(self) -> str:
+        return f"{self.remote}|{self.remote_path}|{self.local_path}"
+
+
+def _spawn_terminal(command: str) -> bool:
+    """Try to open a new terminal window to run command; keep it open after exit.
+    Returns True if a terminal was started, else False.
+    """
+    term = os.environ.get("TERMINAL", "")
+    candidates = []
+    if term:
+        candidates.append(term)
+    candidates += ["konsole", "gnome-terminal", "xterm"]
+
+    def start(cmd_list):
+        try:
+            subprocess.Popen(cmd_list)
+            return True
+        except Exception:
+            return False
+
+    # Prefer konsole
+    for t in candidates:
+        if "konsole" in t:
+            return start([t, "--noclose", "-e", "bash", "-lc", command])
+    # gnome-terminal
+    for t in candidates:
+        if "gnome-terminal" in t:
+            return start([t, "--", "bash", "-lc", f"{command}; echo; read -n1 -p 'Press any key to close…' _ "])  # noqa: E501
+    # xterm
+    for t in candidates:
+        if "xterm" in t:
+            return start([t, "-hold", "-e", "sh", "-lc", command])
+    # Fallback: try generic terminal if specified
+    if term:
+        return start([term, "-e", command])
+    return False
+
 
 # ---------------------------- GUI ----------------------------
 
 def _open_rclone_config():
-    # Launch the interactive config in a terminal; fall back to direct spawn.
+    # Prefer opening in a terminal with RCLONE_BROWSER=xdg-open
+    cmd = "RCLONE_BROWSER=xdg-open rclone config"
+    if _spawn_terminal(cmd):
+        return
+    # Fallbacks as before
     term = os.environ.get("TERMINAL")
     if term:
         try:
-            subprocess.Popen([term, "-e", f"{RCLONE_BIN} config"])  # may vary by terminal
+            subprocess.Popen([term, "-e", cmd])
             return
         except Exception:
             pass
-    # Fallback: run in a separate xterm if available, else modal info.
     try:
         import shutil  # ensure available in this scope
         if shutil.which("xterm"):
-            subprocess.Popen(["xterm", "-e", f"{RCLONE_BIN} config"])  # type: ignore
+            subprocess.Popen(["xterm", "-hold", "-e", "sh", "-lc", cmd])  # type: ignore
             return
     except Exception:
         pass
@@ -310,7 +363,7 @@ def _show_quick_help():
 - Add pair from current path — добавляет пару текущего пути облака ↔ выбранная локальная папка.
 - Список пар (ПКМ): Preview (dry-run), Init (resync), Sync, Remove.
 - Опции: include/exclude и include-from/exclude-from (файлы шаблонов), bwlimit, transfers, checkers.
-- File → Save log… — сохранить лог; Tools → Create remote — создать yandex_disk.
+- File → Save log… — сохранить лог; Tools → Create remote — открыть мастер и создать remote.
 """,
     )
 
@@ -383,6 +436,11 @@ class RcloneGUI(tk.Tk):
         # Title
         self.title(self._tr("title"))
         # Rebuild menu (simplest)
+        # Запоминаем текущую геометрию, чтобы избежать мерцаний/пропажи меню
+        try:
+            geom = self.geometry()
+        except Exception:
+            geom = None
         self._build_menu()
         # Frames
         self.top_frame["text"] = self._tr("frame_remote")
@@ -414,6 +472,13 @@ class RcloneGUI(tk.Tk):
         self.btn_init_all.config(text=self._tr("act_init_all"))
         self.btn_sync_all.config(text=self._tr("act_sync_all"))
         self.btn_stop.config(text=self._tr("act_stop"))
+        # Ensure redraw
+        try:
+            self.update_idletasks()
+            if geom:
+                self.geometry(geom)
+        except Exception:
+            pass
 
     # ---- Menu ----
     def _build_menu(self):
@@ -428,7 +493,7 @@ class RcloneGUI(tk.Tk):
         m_file.add_command(label=self._tr("file_quit"), command=self.destroy)
 
         m_tools = tk.Menu(menubar, tearoff=0)
-        m_tools.add_command(label=self._tr("tools_create_remote"), command=self._create_yandex_remote)
+        m_tools.add_command(label=self._tr("tools_create_remote"), command=_open_rclone_config)
         m_tools.add_command(label=self._tr("tools_list_select"), command=self._list_remotes_dialog)
         m_tools.add_command(label=self._tr("tools_set_default"), command=self._set_default_remote)
 
@@ -473,15 +538,20 @@ class RcloneGUI(tk.Tk):
         self.btn_up = ttk.Button(self.top_frame, text=self._tr("btn_up"), command=self._remote_up)
         self.btn_up.grid(row=0, column=8, padx=UI_PADX, pady=UI_PADY)
         ttk.Button(self.top_frame, text="?", width=2, command=lambda: self._show_tip("tip_up")).grid(row=0, column=9, padx=HELP_PADX, pady=UI_PADY)
+        # New: Reset button (go root and list)
+        self.btn_reset = ttk.Button(self.top_frame, text=self._tr("btn_reset"), command=self._reset_remote_path)
+        self.btn_reset.grid(row=0, column=10, padx=UI_PADX, pady=UI_PADY)
+        ttk.Button(self.top_frame, text="?", width=2, command=lambda: self._show_tip("tip_select")).grid(row=0, column=11, padx=HELP_PADX, pady=UI_PADY)
 
         self.remote_tree = ttk.Treeview(self.top_frame, columns=("name", "type"), show="headings", height=8)
         self.remote_tree.heading("name", text="Name")
         self.remote_tree.heading("type", text="Type")
-        self.remote_tree.grid(row=1, column=0, columnspan=10, sticky="nsew", padx=UI_PADX, pady=UI_PADY)
+        self.remote_tree.grid(row=1, column=0, columnspan=12, sticky="nsew", padx=UI_PADX, pady=UI_PADY)
         self.top_frame.grid_columnconfigure(5, weight=1)
         self.top_frame.grid_rowconfigure(1, weight=1)
 
         self.remote_tree.bind("<Double-1>", self._remote_tree_open)
+        self.remote_tree.bind("<Button-3>", self._remote_tree_context)
 
         # Middle: pair builder
         self.mid_frame = ttk.LabelFrame(root, text=self._tr("frame_pairs"))
@@ -579,10 +649,8 @@ class RcloneGUI(tk.Tk):
     # ---- Remote helpers ----
     def _refresh_remotes(self):
         rems = list_remotes()
-        if not rems:
-            rems = [DEFAULT_REMOTE_NAME]
         self.remote_combo["values"] = rems
-        if self.remote_var.get() not in rems:
+        if rems and self.remote_var.get() not in rems:
             self.remote_var.set(rems[0])
 
     def _remote_up(self):
@@ -613,16 +681,79 @@ class RcloneGUI(tk.Tk):
             typ = "dir" if ent.endswith("/") else "file"
             self.remote_tree.insert("", tk.END, values=(name, typ))
 
+    # ---- Helpers for file-targeted bisync ----
+    def _split_parent_name(self, rpath: str) -> Tuple[str, str]:
+        parts = [p for p in rpath.split('/') if p]
+        if not parts:
+            return "", ""
+        parent = "/".join(parts[:-1])
+        name = parts[-1]
+        return parent, name
+
+    def _adjust_for_file_if_needed(self, remote: str, rpath: str, extra: List[str]) -> Tuple[str, List[str], bool]:
+        # If rpath seems to point to a file, convert to parent dir + include filter
+        if not rpath:
+            return rpath, extra, False
+        parent, name = self._split_parent_name(rpath)
+        if not name:
+            return rpath, extra, False
+        code, items, _ = lsf_all(remote, parent)
+        if code != 0:
+            return rpath, extra, False
+        # items contain entries like 'subdir/' or 'filename'
+        if name in [i.rstrip('/') for i in items] and not any(i == name + '/' for i in items):
+            # Detected a file
+            new_extra = list(extra)
+            new_extra += ["--include", name]
+            return parent, new_extra, True
+        return rpath, extra, False
+
     def _remote_tree_open(self, event):
         sel = self.remote_tree.selection()
         if not sel:
             return
         name, typ = self.remote_tree.item(sel[0], "values")
+        cur = self.path_var.get().strip()
         if typ == "dir":
-            cur = self.path_var.get().strip()
             newp = f"{cur}/{name}" if cur else name
             self.path_var.set(newp)
             self._refresh_remote_list()
+        else:
+            # Для файлов: формируем полный путь с именем файла в поле Path
+            newp = f"{cur}/{name}" if cur else name
+            self.path_var.set(newp)
+
+    def _select_from_tree(self):
+        sel = self.remote_tree.selection()
+        if not sel:
+            messagebox.showinfo(self._tr("tip_title"), self._tr("tip_select"))
+            return
+        name, typ = self.remote_tree.item(sel[0], "values")
+        cur = self.path_var.get().strip()
+        if typ == "dir":
+            newp = f"{cur}/{name}" if cur else name
+            self.path_var.set(newp)
+        else:
+            # файл: добавить имя файла в Path
+            newp = f"{cur}/{name}" if cur else name
+            self.path_var.set(newp)
+
+    def _reset_remote_path(self):
+        self.path_var.set("")
+        self._refresh_remote_list()
+
+    def _remote_tree_context(self, event):
+        # Build context menu for the tree
+        sel = self.remote_tree.selection()
+        if not sel:
+            return
+        name, typ = self.remote_tree.item(sel[0], "values")
+        menu = tk.Menu(self, tearoff=0)
+        if typ == "dir":
+            menu.add_command(label=self._tr("ctx_use_folder"), command=lambda: self._select_from_tree())
+        else:
+            menu.add_command(label=self._tr("ctx_include_file"), command=lambda: self._select_from_tree())
+        menu.tk_popup(event.x_root, event.y_root)
 
     # ---- Pair management ----
     def _choose_local(self):
@@ -675,6 +806,9 @@ class RcloneGUI(tk.Tk):
         menu.add_command(label="Init (resync)", command=lambda i=idx: self._init_pair(i))
         menu.add_command(label="Sync now", command=lambda i=idx: self._sync_pair(i))
         menu.add_separator()
+        menu.add_command(label="Create systemd timer…", command=lambda i=idx: self._create_systemd_timer(i))
+        menu.add_command(label="Remove systemd timer…", command=lambda i=idx: self._remove_systemd_timer(i))
+        menu.add_separator()
         menu.add_command(label="Remove", command=lambda i=idx: self._remove_pair(i))
         menu.tk_popup(event.x_root, event.y_root)
 
@@ -713,10 +847,41 @@ class RcloneGUI(tk.Tk):
     # ---- Preview/Sync actions ----
     def _preview_pair(self, idx: int):
         pair = self.pairs[idx]
+        # Check initialization state from config
+        inited = False
+        try:
+            for pd in config_manager.load_pairs():
+                if pd.get("remote") == pair.remote and pd.get("remote_path","") == pair.remote_path and pd.get("local_path") == pair.local_path:
+                    inited = bool(pd.get("initialized", False))
+                    break
+        except Exception:
+            pass
+        if not inited:
+            # Offer init-first choices
+            if not messagebox.askyesno(
+                "Pair not initialized",
+                "Эта пара ещё не инициализирована для bisync. Выполнить первичную инициализацию (resync)?\n\nYes — выполнить Init (resync)\nNo — показать сухой прогон Init (резюме)"
+            ):
+                # Dry-run Init (resync) to show plan
+                self._append_output(f"\n=== DRY-RUN INIT (bisync --resync): {pair.label()} ===\n")
+                qlog: queue.Queue = queue.Queue()
+                extra = self._collect_extra_args()
+                # Adjust if path points to a file
+                adj_path, adj_extra, _ = self._adjust_for_file_if_needed(pair.remote, pair.remote_path, extra)
+                def run_with_cb():
+                    rclone_service.bisync(f"{pair.remote}:{adj_path}", pair.dst(), dry_run=True, resync=True,
+                                           extra_args=adj_extra,
+                                           log_consumer=lambda line: qlog.put(line),
+                                           completion_callback=lambda rc: (qlog.put("\n[note] Это был сухой прогон инициализации. Для реальной инициализации выберите Init.\n"), qlog.put(None)))
+                threading.Thread(target=run_with_cb, daemon=True).start()
+                self._drain_log_queue(qlog)
+                return
+        # Normal preview for initialized
         self._append_output(f"\n=== DRY-RUN (bisync): {pair.label()} ===\n")
         qlog: queue.Queue = queue.Queue()
         extra = self._collect_extra_args()
-        threading.Thread(target=rclone_bisync, args=(pair.src(), pair.dst(), True, False, extra, qlog), daemon=True).start()
+        adj_path, adj_extra, _ = self._adjust_for_file_if_needed(pair.remote, pair.remote_path, extra)
+        threading.Thread(target=lambda: rclone_service.bisync(f"{pair.remote}:{adj_path}", pair.dst(), dry_run=True, resync=False, extra_args=adj_extra, log_consumer=lambda line: qlog.put(line), completion_callback=lambda rc: (qlog.put(f"\n[exit code {rc}]\n"), qlog.put(None))), daemon=True).start()
         self._drain_log_queue(qlog)
 
     def _init_pair(self, idx: int):
@@ -726,7 +891,24 @@ class RcloneGUI(tk.Tk):
         self._append_output(f"\n=== INIT (bisync --resync): {pair.label()} ===\n")
         qlog: queue.Queue = queue.Queue()
         extra = self._collect_extra_args()
-        threading.Thread(target=rclone_bisync, args=(pair.src(), pair.dst(), False, True, extra, qlog), daemon=True).start()
+        adj_path, adj_extra, _ = self._adjust_for_file_if_needed(pair.remote, pair.remote_path, extra)
+        def on_done(rc: int):
+            # Mark as initialized on success (rc==0)
+            if rc == 0:
+                try:
+                    items = config_manager.load_pairs()
+                    for it in items:
+                        if it.get("remote") == pair.remote and it.get("remote_path","") == pair.remote_path and it.get("local_path") == pair.local_path:
+                            it["initialized"] = True
+                    config_manager.save_pairs(items)
+                except Exception:
+                    pass
+        def run_with_cb():
+            rclone_service.bisync(f"{pair.remote}:{adj_path}", pair.dst(), dry_run=False, resync=True,
+                                   extra_args=adj_extra,
+                                   log_consumer=lambda line: qlog.put(line),
+                                   completion_callback=lambda rc: (qlog.put(f"\n[exit code {rc}]\n"), qlog.put(None), on_done(rc)))
+        threading.Thread(target=run_with_cb, daemon=True).start()
         self._drain_log_queue(qlog)
 
     def _sync_pair(self, idx: int):
@@ -736,8 +918,162 @@ class RcloneGUI(tk.Tk):
         self._append_output(f"\n=== SYNC NOW (bisync): {pair.label()} ===\n")
         qlog: queue.Queue = queue.Queue()
         extra = self._collect_extra_args()
-        threading.Thread(target=rclone_bisync, args=(pair.src(), pair.dst(), False, False, extra, qlog), daemon=True).start()
+        adj_path, adj_extra, is_file = self._adjust_for_file_if_needed(pair.remote, pair.remote_path, extra)
+        # For file-targeted sync, offer to bypass safety abort with --force
+        if is_file:
+            if messagebox.askyesno("File sync",
+                                   "Вы выбрали синхронизацию одного файла. rclone bisync иногда прерывается по safety abort, когда все файлы в выборке изменены. Запустить с --force?\n\nYes — добавить --force\nNo — без --force"):
+                adj_extra = list(adj_extra) + ["--force"]
+        threading.Thread(target=lambda: rclone_service.bisync(f"{pair.remote}:{adj_path}", pair.dst(), dry_run=False, resync=False, extra_args=adj_extra, log_consumer=lambda line: qlog.put(line), completion_callback=lambda rc: (qlog.put(f"\n[exit code {rc}]\n"), qlog.put(None))), daemon=True).start()
         self._drain_log_queue(qlog)
+
+    # ---- systemd timer creation ----
+    def _create_systemd_timer(self, idx: int):
+        pair = self.pairs[idx]
+        # Hints and warnings
+        messagebox.showinfo(
+            "Автосинхронизация (systemd)",
+            "Таймер будет периодически запускать rclone bisync.\n\n"
+            "Рекомендации по интервалу:\n"
+            "- ≥ 1m — безопасно для большинства случаев\n"
+            "- 30s — допустимо, но следите за нагрузкой\n"
+            "- 5–10s — не рекомендуется: высокая нагрузка и риск пересечений запусков\n",
+        )
+        # Ask interval
+        default_interval = "1m"  # разумный минимум; 5-10s слишком часто для bisync
+        interval = simpledialog.askstring(
+            title="systemd timer interval",
+            prompt="Укажите интервал запуска (например, 30s, 1m, 5m, 15m). По умолчанию 1m:",
+            initialvalue=default_interval,
+            parent=self,
+        )
+        if not interval:
+            return
+        interval = interval.strip()
+        # Simple validation
+        import re
+        if not re.fullmatch(r"\d+[smh]", interval):
+            messagebox.showerror("Интервал", "Неверный формат интервала. Используйте N[s|m|h], например: 30s, 1m, 5m, 1h")
+            return
+        # Warn if too frequent
+        if interval.endswith("s"):
+            try:
+                seconds = int(interval[:-1])
+                if seconds < 30:
+                    if not messagebox.askyesno(
+                        "Частые запуски",
+                        "Интервал менее 30s может вызывать высокий расход ресурсов и конфликты. Продолжить?",
+                    ):
+                        return
+            except Exception:
+                pass
+        # Compose rclone command
+        extra = self._collect_extra_args()
+        adj_path, adj_extra, is_file = self._adjust_for_file_if_needed(pair.remote, pair.remote_path, extra)
+        if is_file:
+            # Для таймера точечной синхронизации добавляем --force, чтобы обходить safety abort
+            adj_extra = list(adj_extra) + ["--force"]
+        cmd_parts: List[str] = [RCLONE_BIN, "bisync", f"{pair.remote}:{adj_path}", pair.dst(), "-vv", "--stats-one-line"]
+        cmd_parts += adj_extra
+        exec_start = " ".join(shlex.quote(x) for x in cmd_parts)
+
+        # Unit names
+        unit_key = f"{pair.remote}_{(pair.remote_path or 'root').replace('/', '_')}_{pair.local_path.replace('/', '_')}"
+        safe_name = "" + "".join(c if (c.isalnum() or c in ('-', '_')) else '-' for c in unit_key)
+        service_name = f"{safe_name}.service"
+        timer_name = f"{safe_name}.timer"
+        user_dir = Path.home() / ".config/systemd/user"
+        try:
+            user_dir.mkdir(parents=True, exist_ok=True)
+        except Exception as e:
+            messagebox.showerror("systemd", f"Не удалось создать каталог systemd user: {e}")
+            return
+        service_path = user_dir / service_name
+        timer_path = user_dir / timer_name
+
+        service_content = f"""[Unit]
+ Description=YandexDiskRcloneGUI bisync for {pair.label()}
+ After=network-online.target
+
+ [Service]
+ Type=oneshot
+ ExecStart={exec_start}
+ """
+        timer_content = f"""[Unit]
+ Description=Timer for {service_name}
+
+ [Timer]
+ OnBootSec=30s
+ OnUnitActiveSec={interval}
+ AccuracySec=1s
+ Persistent=true
+
+ [Install]
+ WantedBy=timers.target
+ """
+        try:
+            service_path.write_text(service_content, encoding="utf-8")
+            timer_path.write_text(timer_content, encoding="utf-8")
+        except Exception as e:
+            messagebox.showerror("systemd", f"Не удалось записать unit-файлы: {e}")
+            return
+
+        # Enable timer
+        cmds = [
+            ["systemctl", "--user", "daemon-reload"],
+            ["systemctl", "--user", "enable", "--now", timer_name],
+        ]
+        ok = True
+        out_msgs: List[str] = []
+        for c in cmds:
+            code, out, err = rclone_service.run_cmd(c)  # переиспользуем хелпер
+            out_msgs.append(out or err)
+            if code != 0:
+                ok = False
+        if ok:
+            note = " (для точечной синхронизации файла добавлен --force)" if is_file else ""
+            messagebox.showinfo("systemd", f"Создано и запущено: {timer_name}\nИнтервал: {interval}{note}\nУдалить таймер можно через контекстное меню пары → Remove systemd timer…")
+            self._append_output(f"\n[systemd] Created {service_name} and {timer_name} (interval {interval})\n")
+        else:
+            messagebox.showwarning("systemd", f"Не удалось активировать таймер. Проверьте systemd user session.\n\n{''.join(out_msgs)}")
+
+    def _remove_systemd_timer(self, idx: int):
+        pair = self.pairs[idx]
+        unit_key = f"{pair.remote}_{(pair.remote_path or 'root').replace('/', '_')}_{pair.local_path.replace('/', '_')}"
+        safe_name = "" + "".join(c if (c.isalnum() or c in ('-', '_')) else '-' for c in unit_key)
+        service_name = f"{safe_name}.service"
+        timer_name = f"{safe_name}.timer"
+        user_dir = Path.home() / ".config/systemd/user"
+        service_path = user_dir / service_name
+        timer_path = user_dir / timer_name
+        if not messagebox.askyesno("systemd", f"Отключить и удалить таймер {timer_name}?"):
+            return
+        # Disable timer
+        cmds = [
+            ["systemctl", "--user", "disable", "--now", timer_name],
+        ]
+        out_msgs: List[str] = []
+        ok = True
+        for c in cmds:
+            code, out, err = rclone_service.run_cmd(c)
+            out_msgs.append(out or err)
+            if code != 0:
+                ok = False
+        # Remove files
+        try:
+            if timer_path.exists():
+                timer_path.unlink()
+            if service_path.exists():
+                service_path.unlink()
+        except Exception as e:
+            messagebox.showwarning("systemd", f"Не удалось удалить файлы юнитов: {e}")
+        # Reload
+        rclone_service.run_cmd(["systemctl", "--user", "daemon-reload"])
+        if ok:
+            messagebox.showinfo("systemd", f"Таймер удалён: {timer_name}")
+            self._append_output(f"\n[systemd] Removed {service_name} and {timer_name}\n")
+        else:
+            messagebox.showwarning("systemd", f"Возможно, таймер не был активен.\n\n{''.join(out_msgs)}")
 
     def _preview_all(self):
         for i in range(len(self.pairs)):
@@ -795,17 +1131,23 @@ class RcloneGUI(tk.Tk):
             if messagebox.askyesno("rclone.conf not found", "rclone.conf не найден. Открыть мастер `rclone config`?"):
                 _open_rclone_config()
             return
-        # remote exists?
+        # remotes available?
         rems = list_remotes()
-        if DEFAULT_REMOTE_NAME not in rems:
-            if messagebox.askyesno(
-                "Remote missing",
-                f"Remote '{DEFAULT_REMOTE_NAME}' не найден. Создать автоматически или открыть `rclone config`?\n\nНажмите Yes — попытаться создать, No — открыть `rclone config`.",
-            ):
-                self._create_yandex_remote()
-            else:
+        if not rems:
+            if messagebox.askyesno("No remotes", "Не найдено ни одного remote. Открыть мастер `rclone config`?"):
                 _open_rclone_config()
             return
+        # prefer saved default_remote if valid
+        try:
+            settings = config_manager.load_settings()
+            default_remote = settings.get("default_remote", "")
+            if default_remote in rems:
+                self.remote_var.set(default_remote)
+            elif self.remote_var.get() not in rems:
+                self.remote_var.set(rems[0])
+        except Exception:
+            if self.remote_var.get() not in rems:
+                self.remote_var.set(rems[0])
         # bisync available?
         if not rclone_service.supports_bisync():
             messagebox.showwarning(
@@ -818,56 +1160,25 @@ class RcloneGUI(tk.Tk):
     # ---- Config helpers ----
 
     def _create_yandex_remote(self):
-        # Run creation in background to avoid blocking UI during OAuth
-        def worker():
-            rems = list_remotes()
-            if DEFAULT_REMOTE_NAME in rems:
-                self.after(0, lambda: messagebox.showinfo("Remote exists", f"Remote '{DEFAULT_REMOTE_NAME}' already exists."))
-                return
-            ans = messagebox.askyesno("Create remote",
-                                      f"Create rclone remote '{DEFAULT_REMOTE_NAME}' for Yandex Disk? You may be prompted for auth.")
-            if not ans:
-                return
-            cmd = f"{RCLONE_BIN} config create {DEFAULT_REMOTE_NAME} yandex"
-            try:
-                pop = subprocess.Popen(shlex.split(cmd), stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-                waited = 0
-                while True:
-                    rc = pop.poll()
-                    if rc is not None:
-                        break
-                    time.sleep(0.5)
-                    waited += 0.5
-                    if waited >= 30.0:
-                        # Inform user it's still running (likely waiting for browser auth)
-                        self.after(0, lambda: messagebox.showinfo(
-                            "Authorization in browser",
-                            "Ожидается авторизация в браузере. Вы можете завершить или продолжить позже через Tools → Create remote или открыть `rclone config`."
-                        ))
-                        break
-                # If process finished quickly, report result
-                if pop.poll() is not None:
-                    out, err = pop.communicate(timeout=1)
-                    if pop.returncode == 0:
-                        self.after(0, lambda: messagebox.showinfo("Created",
-                            f"Created remote '{DEFAULT_REMOTE_NAME}'. You may need to authorize via `rclone config` if token is required."))
-                    else:
-                        self.after(0, lambda: messagebox.showwarning("Creation failed",
-                            f"Tried `{cmd}`\n\n{err or out}\n\nOpen `rclone config` to complete setup."))
-            except Exception as e:
-                self.after(0, lambda: messagebox.showerror("Create remote", f"Failed to start: {e}"))
-            finally:
-                self.after(0, self._refresh_remotes)
-        threading.Thread(target=worker, daemon=True).start()
+        # Обобщённый мастер: просто открыть rclone config
+        _open_rclone_config()
 
     def _save_pairs_to_config(self) -> None:
         data: List[Dict[str, Any]] = []
+        # Load existing to preserve flags
+        try:
+            existing = {f"{p.get('remote','')}|{p.get('remote_path','')}|{p.get('local_path','')}": p for p in config_manager.load_pairs()}
+        except Exception:
+            existing = {}
         for p in self.pairs:
-            data.append({
+            key = p.key()
+            item = existing.get(key, {})
+            item.update({
                 "remote": p.remote,
                 "remote_path": p.remote_path,
                 "local_path": p.local_path,
             })
+            data.append(item)
         try:
             config_manager.save_pairs(data)
         except Exception:
