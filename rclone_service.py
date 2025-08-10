@@ -69,6 +69,7 @@ def bisync(
     extra_args: Optional[List[str]] = None,
     log_consumer=None,
     completion_callback: Optional[Callable[[int], None]] = None,
+    progress_mode: bool = False,
 ) -> RcloneProcess:
     global _active_process
     args: List[str] = [RCLONE_BIN, "bisync", path1, path2, "-vv", "--stats-one-line"]
@@ -76,6 +77,8 @@ def bisync(
         args.append("--dry-run")
     if resync:
         args.append("--resync")
+    if progress_mode:
+        args.append("--progress")
     if extra_args:
         args += extra_args
     pop = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)

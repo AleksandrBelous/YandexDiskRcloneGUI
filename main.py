@@ -48,6 +48,9 @@ UI_PADX = 6
 UI_PADY = 3
 HELP_PADX = 2
 
+# Константы по умолчанию
+DEFAULT_REMOTE_NAME = "yandex"
+
 # ---------------------------- I18N ----------------------------
 I18N: Dict[str, Dict[str, str]] = {
     "en": {
@@ -63,6 +66,7 @@ I18N: Dict[str, Dict[str, str]] = {
         "tools_create_remote": "Create remote (wizard)",
         "tools_list_select": "List/Select remotes…",
         "tools_set_default": "Set default remote (app)…",
+        "tools_cleanup_duplicates": "Clean up duplicates",
         "help_quick": "Quick Help",
         "lang_ru": "Русский",
         "lang_en": "English",
@@ -87,6 +91,7 @@ I18N: Dict[str, Dict[str, str]] = {
         "opt_bwlimit": "--bwlimit:",
         "opt_transfers": "--transfers:",
         "opt_checkers": "--checkers:",
+        "opt_force": "--force",
         "act_preview_all": "Preview ALL (dry-run)",
         "act_init_all": "Init ALL (resync)",
         "act_sync_all": "Sync ALL now",
@@ -105,7 +110,9 @@ I18N: Dict[str, Dict[str, str]] = {
         "tip_exclude_from": "Path to file with exclude patterns (one per line). Example: .rclone-ignore.",
         "tip_bwlimit": "Bandwidth limit (e.g., 10M, 1G).",
         "tip_transfers": "Number of parallel transfers. Example: 4.",
-        "tip_checkers": "Number of parallel checkers. Example: 8.",
+        "tip_checkers": "Number of checkers (parallel hash calculations)",
+        "tip_force": "Force synchronization even if it would destroy data. Use with caution!",
+        "tip_progress": "Show detailed progress with transfer speeds and ETA",
         "tip_actions": "Preview simulates changes; Init performs first-time --resync; Sync performs real bisync; Stop cancels running process.",
         "tip_refresh": "Reload the list of available remotes from rclone.",
         "tip_list": "List the contents of the current path inside the selected remote.",
@@ -119,7 +126,30 @@ I18N: Dict[str, Dict[str, str]] = {
         "tip_select": "Select the highlighted entry: folder or file path will be placed in Path.",
         "ctx_use_folder": "Add folder to path",
         "ctx_include_file": "Add file to path",
+        "ctx_add_folder": "Add folder to path",
+        "ctx_add_file": "Add file to path",
+        "ctx_use_folder": "Add folder to path",
+        "ctx_include_file": "Add file to path",
         "btn_reset": "Reset",
+        "frame_progress": "Progress",
+        "status_idle": "Idle",
+        "status_running": "Running",
+        "status_stopping": "Stopping",
+        "opt_progress": "Progress mode",
+        "col_remote": "Remote",
+        "col_remote_path": "Remote Path",
+        "col_local_path": "Local Path",
+        "col_status": "Status",
+        "status_not_started": "Not started",
+        "status_preview": "Preview",
+        "status_init": "Init",
+        "status_first_sync": "First Sync",
+        "ctx_preview": "Preview (dry-run)",
+        "ctx_init": "Init (resync)",
+        "ctx_sync": "Sync now",
+        "ctx_create_timer": "Create systemd timer…",
+        "ctx_remove_timer": "Remove systemd timer…",
+        "ctx_remove": "Remove",
     },
     "ru": {
         "title": "Rclone Yandex Disk – выборочная двусторонняя синхронизация",
@@ -134,6 +164,7 @@ I18N: Dict[str, Dict[str, str]] = {
         "tools_create_remote": "Создать remote (мастер)",
         "tools_list_select": "Список/выбор remote…",
         "tools_set_default": "Сделать remote по умолчанию…",
+        "tools_cleanup_duplicates": "Очистить дубликаты",
         "help_quick": "Краткая справка",
         "lang_ru": "Русский",
         "lang_en": "English",
@@ -158,6 +189,7 @@ I18N: Dict[str, Dict[str, str]] = {
         "opt_bwlimit": "--bwlimit:",
         "opt_transfers": "--transfers:",
         "opt_checkers": "--checkers:",
+        "opt_force": "--force",
         "act_preview_all": "Предпросмотр (все)",
         "act_init_all": "Инициализация (все)",
         "act_sync_all": "Синхронизировать (все)",
@@ -177,20 +209,43 @@ I18N: Dict[str, Dict[str, str]] = {
         "tip_bwlimit": "Ограничение скорости (например, 10M, 1G).",
         "tip_transfers": "Количество параллельных передач. Пример: 4.",
         "tip_checkers": "Количество параллельных проверок. Пример: 8.",
+        "tip_force": "Принудительная синхронизация даже если это может уничтожить данные. Используйте с осторожностью!",
+        "tip_progress": "Показывать подробный прогресс с скоростями передачи и ETA",
         "tip_actions": "Предпросмотр — симуляция; Инициализация — первичный --resync; Синхронизация — реальный bisync; Остановить — отмена процесса.",
         "tip_refresh": "Обновить список доступных remotes из rclone.",
-        "tip_list": "Показать содержимое текущего пути внутри выбранного удалённого.",
-        "tip_up": "Подняться на один уровень выше в текущем пути.",
-        "tip_preview": "Выполнить rclone bisync --dry-run, чтобы увидеть план изменений без применения.",
-        "tip_init": "Инициализировать пару с помощью rclone bisync --resync (первичный запуск для выравнивания).",
-        "tip_sync": "Выполнить реальный rclone bisync для двусторонней синхронизации.",
-        "tip_stop": "Запросить остановку текущего процесса rclone.",
+        "tip_list": "Показать содержимое текущего пути в удалённом хранилище.",
+        "tip_up": "Подняться на один уровень выше в структуре каталогов.",
+        "tip_preview": "Показать что изменится без внесения изменений (dry-run).",
+        "tip_init": "Выполнить начальную синхронизацию (--resync).",
+        "tip_sync": "Выполнить двустороннюю синхронизацию.",
+        "tip_stop": "Остановить выполняющиеся операции.",
         "quick_help": """Вверху: выбор удалённого и пути (Показать/Вверх).\nСередина: выберите локальную папку и добавьте пару.\nПары: ПКМ для действий.\nОпции: фильтры и производительность.\nФайл → Сохранить лог. Инструменты → Создать/Список remotes.""",
         "btn_select": "Выбрать",
         "tip_select": "Выбрать выделенный элемент: путь до папки или файла будет подставлен в поле Путь.",
         "ctx_use_folder": "Добавить папку в Путь",
         "ctx_include_file": "Добавить файл в Путь",
+        "ctx_add_folder": "Добавить папку в Путь",
+        "ctx_add_file": "Добавить файл в Путь",
         "btn_reset": "Сброс",
+        "frame_progress": "Прогресс",
+        "status_idle": "Ожидание",
+        "status_running": "Выполнение",
+        "status_stopping": "Остановка",
+        "opt_progress": "Режим прогресса",
+        "col_remote": "Удалённый",
+        "col_remote_path": "Удалённый путь",
+        "col_local_path": "Локальный путь",
+        "col_status": "Статус",
+        "status_not_started": "Не начато",
+        "status_preview": "Предпросмотр",
+        "status_init": "Инициализация",
+        "status_first_sync": "Первая синхронизация",
+        "ctx_preview": "Предпросмотр (dry-run)",
+        "ctx_init": "Инициализация (resync)",
+        "ctx_sync": "Синхронизировать сейчас",
+        "ctx_create_timer": "Создать systemd таймер…",
+        "ctx_remove_timer": "Удалить systemd таймер…",
+        "ctx_remove": "Удалить",
     }
 }
 
@@ -268,6 +323,9 @@ class SyncPair:
     remote: str
     remote_path: str  # e.g. "Photos/2024"
     local_path: str
+    preview_completed: bool = False  # Был ли выполнен безопасный предпросмотр
+    init_completed: bool = False     # Была ли выполнена начальная синхронизация
+    first_sync_completed: bool = False  # Была ли выполнена первая бисинхронизация
 
     def src(self) -> str:
         # For rclone bisync, Path1 can be the remote side
@@ -284,6 +342,17 @@ class SyncPair:
 
     def key(self) -> str:
         return f"{self.remote}|{self.remote_path}|{self.local_path}"
+    
+    def status_summary(self) -> str:
+        """Возвращает краткий статус операций для отображения в таблице"""
+        status_parts = []
+        if self.preview_completed:
+            status_parts.append("✓ Preview")
+        if self.init_completed:
+            status_parts.append("✓ Init")
+        if self.first_sync_completed:
+            status_parts.append("✓ First Sync")
+        return ", ".join(status_parts) if status_parts else "Not started"
 
 
 def _spawn_terminal(command: str) -> bool:
@@ -405,14 +474,23 @@ class RcloneGUI(tk.Tk):
         self.bwlimit_var = tk.StringVar(value="")
         self.transfers_var = tk.StringVar(value="4")
         self.checkers_var = tk.StringVar(value="8")
+        self.force_var = tk.BooleanVar(value=False)
 
         self.pairs: List[SyncPair] = []
-
+        self._active_pair: Optional[int] = None  # Track currently active operation
+        
         self._build_menu()
         self._build_layout()
-        self._refresh_remotes()
-        self._first_run_setup()
+        self._apply_language()
+        
+        # Initialize status to idle (after UI is built)
+        self._update_status("idle")
+        
+        # Load saved pairs (after UI is built)
         self._load_pairs_from_config()
+        
+        # First-run setup (after UI is built)
+        self._first_run_setup()
 
     def _tr(self, key: str) -> str:
         return I18N.get(self.lang, I18N["ru"]).get(key, key)
@@ -448,6 +526,7 @@ class RcloneGUI(tk.Tk):
         self.pairs_frame["text"] = self._tr("frame_selected")
         self.opts_frame["text"] = self._tr("frame_opts")
         self.out_frame["text"] = self._tr("frame_logs")
+        self.progress_frame["text"] = self._tr("frame_progress")
         # Top area
         self.lbl_remote.config(text=self._tr("label_remote"))
         self.btn_refresh.config(text=self._tr("btn_refresh"))
@@ -472,6 +551,10 @@ class RcloneGUI(tk.Tk):
         self.btn_init_all.config(text=self._tr("act_init_all"))
         self.btn_sync_all.config(text=self._tr("act_sync_all"))
         self.btn_stop.config(text=self._tr("act_stop"))
+        # Progress
+        self.status_label.config(text=self._tr("status_idle"))
+        self.progress_bar.start(10)
+        self.active_ops_label.config(text="")
         # Ensure redraw
         try:
             self.update_idletasks()
@@ -496,6 +579,8 @@ class RcloneGUI(tk.Tk):
         m_tools.add_command(label=self._tr("tools_create_remote"), command=_open_rclone_config)
         m_tools.add_command(label=self._tr("tools_list_select"), command=self._list_remotes_dialog)
         m_tools.add_command(label=self._tr("tools_set_default"), command=self._set_default_remote)
+        m_tools.add_separator()
+        m_tools.add_command(label=self._tr("tools_cleanup_duplicates"), command=self._cleanup_config_duplicates)
 
         m_lang = tk.Menu(menubar, tearoff=0)
         m_lang.add_command(label=self._tr("lang_ru"), command=lambda: self._switch_language("ru"))
@@ -513,7 +598,32 @@ class RcloneGUI(tk.Tk):
 
     # ---- Layout ----
     def _build_layout(self):
-        root = ttk.Frame(self)
+        # Create main scrollable container
+        self.main_canvas = tk.Canvas(self)
+        self.scrollbar = ttk.Scrollbar(self, orient="vertical", command=self.main_canvas.yview)
+        self.scrollable_frame = ttk.Frame(self.main_canvas)
+
+        self.scrollable_frame.bind(
+            "<Configure>",
+            lambda e: self.main_canvas.configure(scrollregion=self.main_canvas.bbox("all"))
+        )
+
+        self.main_canvas.create_window((0, 0), window=self.scrollable_frame, anchor="nw")
+        self.main_canvas.configure(yscrollcommand=self.scrollbar.set)
+
+        # Pack scrollbar and canvas
+        self.scrollbar.pack(side="right", fill="y")
+        self.main_canvas.pack(side="left", fill="both", expand=True)
+
+        # Bind mouse wheel scrolling
+        self.main_canvas.bind("<MouseWheel>", self._on_mousewheel)
+        self.main_canvas.bind("<Button-4>", self._on_mousewheel)
+        self.main_canvas.bind("<Button-5>", self._on_mousewheel)
+        
+        # Bind window resize event (only for main window)
+        self.bind("<Configure>", self._on_window_resize)
+
+        root = ttk.Frame(self.scrollable_frame)
         root.pack(fill=tk.BOTH, expand=True, padx=UI_PADX, pady=UI_PADY)
 
         # Top: remote selector and path browser
@@ -576,9 +686,21 @@ class RcloneGUI(tk.Tk):
         self.pairs_frame = ttk.LabelFrame(root, text=self._tr("frame_selected"))
         self.pairs_frame.pack(fill=tk.BOTH, expand=True, padx=UI_PADX, pady=UI_PADY)
 
-        self.pairs_list = tk.Listbox(self.pairs_frame, height=8)
-        self.pairs_list.pack(fill=tk.BOTH, expand=True, padx=UI_PADX, pady=UI_PADY)
-        self.pairs_list.bind("<Button-3>", self._pairs_context_menu)
+        # Заменяем Listbox на Treeview для отображения статуса
+        self.pairs_tree = ttk.Treeview(self.pairs_frame, columns=("remote", "path", "local", "status"), show="headings", height=8)
+        self.pairs_tree.heading("remote", text=self._tr("col_remote"))
+        self.pairs_tree.heading("path", text=self._tr("col_remote_path"))
+        self.pairs_tree.heading("local", text=self._tr("col_local_path"))
+        self.pairs_tree.heading("status", text=self._tr("col_status"))
+        
+        # Настраиваем ширину колонок
+        self.pairs_tree.column("remote", width=100)
+        self.pairs_tree.column("path", width=200)
+        self.pairs_tree.column("local", width=300)
+        self.pairs_tree.column("status", width=150)
+        
+        self.pairs_tree.pack(fill=tk.BOTH, expand=True, padx=UI_PADX, pady=UI_PADY)
+        self.pairs_tree.bind("<Button-3>", self._pairs_context_menu)
         ttk.Button(self.pairs_frame, text="?", width=2, command=lambda: self._show_tip("tip_pairs")).pack(anchor="ne", padx=UI_PADX)
 
         # Bottom: options + actions
@@ -618,7 +740,17 @@ class RcloneGUI(tk.Tk):
         self.lbl_checkers = ttk.Label(self.opts_frame, text=self._tr("opt_checkers"))
         self.lbl_checkers.grid(row=2, column=6, sticky="e", padx=UI_PADX, pady=UI_PADY)
         ttk.Entry(self.opts_frame, textvariable=self.checkers_var, width=8).grid(row=2, column=7, sticky="w", padx=UI_PADX, pady=UI_PADY)
-        ttk.Button(self.opts_frame, text="?", width=2, command=lambda: self._show_tip("tip_checkers")).grid(row=2, column=8, padx=HELP_PADX, pady=UI_PADY)
+
+        # Progress mode option
+        self.progress_var = tk.BooleanVar(value=False)
+        self.chk_progress = ttk.Checkbutton(self.opts_frame, text=self._tr("opt_progress"), variable=self.progress_var)
+        self.chk_progress.grid(row=3, column=0, columnspan=2, sticky="w", padx=UI_PADX, pady=UI_PADY)
+        ttk.Button(self.opts_frame, text="?", width=2, command=lambda: self._show_tip("tip_progress")).grid(row=3, column=2, padx=HELP_PADX, pady=UI_PADY)
+
+        # Force option
+        self.chk_force = ttk.Checkbutton(self.opts_frame, text=self._tr("opt_force"), variable=self.force_var)
+        self.chk_force.grid(row=3, column=3, columnspan=2, sticky="w", padx=UI_PADX, pady=UI_PADY)
+        ttk.Button(self.opts_frame, text="?", width=2, command=lambda: self._show_tip("tip_force")).grid(row=3, column=5, padx=HELP_PADX, pady=UI_PADY)
 
         actions = ttk.Frame(root)
         actions.pack(fill=tk.X, padx=UI_PADX, pady=UI_PADY)
@@ -636,12 +768,44 @@ class RcloneGUI(tk.Tk):
         self.btn_stop.pack(side=tk.LEFT, padx=UI_PADX)
         ttk.Button(actions, text="?", width=2, command=lambda: self._show_tip("tip_stop")).pack(side=tk.LEFT, padx=HELP_PADX)
 
+        # Progress and status frame
+        self.progress_frame = ttk.LabelFrame(root, text=self._tr("frame_progress"))
+        self.progress_frame.pack(fill=tk.X, expand=False, padx=UI_PADX, pady=UI_PADX)
+        
+        # Status label
+        self.status_label = ttk.Label(self.progress_frame, text=self._tr("status_idle"))
+        self.status_label.pack(side=tk.LEFT, padx=UI_PADX, pady=UI_PADX)
+        
+        # Progress bar
+        self.progress_bar = ttk.Progressbar(self.progress_frame, mode='determinate', value=0)
+        self.progress_bar.pack(side=tk.RIGHT, fill=tk.X, expand=True, padx=UI_PADX, pady=UI_PADX)
+        
+        # Active operations list
+        self.active_ops_label = ttk.Label(self.progress_frame, text="")
+        self.active_ops_label.pack(side=tk.LEFT, padx=UI_PADX, pady=UI_PADX)
+
         # Log/output pane
         self.out_frame = ttk.LabelFrame(root, text=self._tr("frame_logs"))
         self.out_frame.pack(fill=tk.BOTH, expand=True, padx=UI_PADX, pady=UI_PADY)
 
         self.output = tk.Text(self.out_frame, height=9)
         self.output.pack(fill=tk.BOTH, expand=True, padx=UI_PADX, pady=UI_PADY)
+
+    def _on_mousewheel(self, event):
+        """Handle mouse wheel scrolling for the main canvas"""
+        if event.num == 4:  # Linux scroll up
+            self.main_canvas.yview_scroll(-1, "units")
+        elif event.num == 5:  # Linux scroll down
+            self.main_canvas.yview_scroll(1, "units")
+        else:  # Windows/Mac scroll
+            self.main_canvas.yview_scroll(int(-1 * (event.delta / 120)), "units")
+
+    def _on_window_resize(self, event):
+        """Handle window resize events to update scroll region"""
+        # Only handle main window resize events (not child widget events)
+        if event.widget == self:
+            self.main_canvas.update_idletasks()
+            self.main_canvas.configure(scrollregion=self.main_canvas.bbox("all"))
 
     def _show_tip(self, key: str):
         messagebox.showinfo(self._tr("tip_title"), self._tr(key))
@@ -779,6 +943,13 @@ class RcloneGUI(tk.Tk):
         if not lpath:
             messagebox.showwarning("Local path required", "Choose a local target folder first.")
             return
+        
+        # Проверяем уникальность пары
+        new_pair = SyncPair(remote=remote, remote_path=rpath, local_path=lpath)
+        if any(p.key() == new_pair.key() for p in self.pairs):
+            messagebox.showwarning("Duplicate pair", f"Pair {new_pair.label()} already exists.")
+            return
+        
         # Ensure folder exists
         if not os.path.exists(os.path.expanduser(lpath)):
             if messagebox.askyesno("Create folder?", f"Папка {lpath} не существует. Создать?"):
@@ -789,143 +960,233 @@ class RcloneGUI(tk.Tk):
                     return
             else:
                 return
-        pair = SyncPair(remote=remote, remote_path=rpath, local_path=lpath)
-        self.pairs.append(pair)
-        self.pairs_list.insert(tk.END, pair.label())
+        
+        # Добавляем пару и обновляем интерфейс
+        self.pairs.append(new_pair)
+        self._update_pairs_display()
+        
+        # Сохраняем конфигурацию с автоматической дедупликацией
         self._save_pairs_to_config()
+        
+        # Логируем успешное добавление
+        self._append_output(f"[info] Added sync pair: {new_pair.label()}\n")
+
+    def _update_pairs_display(self):
+        """Обновляет отображение пар в Treeview с улучшенным статусом"""
+        # Очищаем существующие записи
+        for item in self.pairs_tree.get_children():
+            self.pairs_tree.delete(item)
+        
+        # Добавляем пары с детальным статусом
+        for i, pair in enumerate(self.pairs):
+            remote_path = pair.remote_path or "/"
+            status = self._get_pair_status_display(pair)
+            self.pairs_tree.insert("", "end", iid=str(i), values=(
+                pair.remote,
+                remote_path,
+                pair.local_path,
+                status
+            ))
+    
+    def _get_pair_status_display(self, pair: SyncPair) -> str:
+        """Возвращает локализованный статус пары для отображения"""
+        status_parts = []
+        if pair.preview_completed:
+            status_parts.append(f"✓ {self._tr('status_preview')}")
+        if pair.init_completed:
+            status_parts.append(f"✓ {self._tr('status_init')}")
+        if pair.first_sync_completed:
+            status_parts.append(f"✓ {self._tr('status_first_sync')}")
+        
+        return ", ".join(status_parts) if status_parts else self._tr("status_not_started")
 
     def _pairs_context_menu(self, event):
-        idx = self.pairs_list.nearest(event.y)
+        # Получаем выбранный элемент
+        selection = self.pairs_tree.selection()
+        if not selection:
+            return
+        
+        # Получаем индекс выбранной пары
+        idx = int(selection[0])
         if idx < 0 or idx >= len(self.pairs):
             return
-        self.pairs_list.selection_clear(0, tk.END)
-        self.pairs_list.selection_set(idx)
 
         menu = tk.Menu(self, tearoff=0)
-        menu.add_command(label="Preview (dry-run)", command=lambda i=idx: self._preview_pair(i))
-        menu.add_command(label="Init (resync)", command=lambda i=idx: self._init_pair(i))
-        menu.add_command(label="Sync now", command=lambda i=idx: self._sync_pair(i))
+        menu.add_command(label=self._tr("ctx_preview"), command=lambda i=idx: self._preview_pair(i))
+        menu.add_command(label=self._tr("ctx_init"), command=lambda i=idx: self._init_pair(i))
+        menu.add_command(label=self._tr("ctx_sync"), command=lambda i=idx: self._sync_pair(i))
         menu.add_separator()
-        menu.add_command(label="Create systemd timer…", command=lambda i=idx: self._create_systemd_timer(i))
-        menu.add_command(label="Remove systemd timer…", command=lambda i=idx: self._remove_systemd_timer(i))
+        menu.add_command(label=self._tr("ctx_create_timer"), command=lambda i=idx: self._create_systemd_timer(i))
+        menu.add_command(label=self._tr("ctx_remove_timer"), command=lambda i=idx: self._remove_systemd_timer(i))
         menu.add_separator()
-        menu.add_command(label="Remove", command=lambda i=idx: self._remove_pair(i))
+        menu.add_command(label=self._tr("ctx_remove"), command=lambda i=idx: self._remove_pair(i))
         menu.tk_popup(event.x_root, event.y_root)
 
     def _remove_pair(self, idx: int):
+        if idx < 0 or idx >= len(self.pairs):
+            return
+        
+        # Получаем информацию об удаляемой паре для логирования
+        removed_pair = self.pairs[idx]
+        
+        # Удаляем пару
         del self.pairs[idx]
-        self.pairs_list.delete(idx)
+        
+        # Обновляем интерфейс
+        self._update_pairs_display()
+        
+        # Сохраняем конфигурацию
         self._save_pairs_to_config()
+        
+        # Логируем удаление
+        self._append_output(f"[info] Removed sync pair: {removed_pair.label()}\n")
 
     # ---- Options serialization ----
     def _collect_extra_args(self) -> List[str]:
-        args: List[str] = []
-        inc = self.include_var.get().strip()
-        exc = self.exclude_var.get().strip()
-        incf = self.include_from_var.get().strip()
-        excf = self.exclude_from_var.get().strip()
-        bw = self.bwlimit_var.get().strip()
-        transfers = self.transfers_var.get().strip()
-        checkers = self.checkers_var.get().strip()
-
-        if inc:
-            args += ["--include", inc]
-        if exc:
-            args += ["--exclude", exc]
-        if incf:
-            args += ["--include-from", incf]
-        if excf:
-            args += ["--exclude-from", excf]
-        if bw:
-            args += ["--bwlimit", bw]
-        if transfers:
-            args += ["--transfers", transfers]
-        if checkers:
-            args += ["--checkers", checkers]
-        return args
+        extra = []
+        if self.include_var.get().strip():
+            extra.append("--include")
+            extra.append(self.include_var.get().strip())
+        if self.exclude_var.get().strip():
+            extra.append("--exclude")
+            extra.append(self.exclude_var.get().strip())
+        if self.include_from_var.get().strip():
+            extra.append("--include-from")
+            extra.append(self.include_from_var.get().strip())
+        if self.exclude_from_var.get().strip():
+            extra.append("--exclude-from")
+            extra.append(self.exclude_from_var.get().strip())
+        if self.bwlimit_var.get().strip():
+            extra.append("--bwlimit")
+            extra.append(self.bwlimit_var.get().strip())
+        if self.transfers_var.get().strip():
+            extra.append("--transfers")
+            extra.append(self.transfers_var.get().strip())
+        if self.checkers_var.get().strip():
+            extra.append("--checkers")
+            extra.append(self.checkers_var.get().strip())
+        if self.progress_var.get():
+            extra.append("--progress")
+        if self.force_var.get():
+            extra.append("--force")
+        return extra
 
     # ---- Preview/Sync actions ----
     def _preview_pair(self, idx: int):
+        if idx < 0 or idx >= len(self.pairs):
+            return
         pair = self.pairs[idx]
-        # Check initialization state from config
-        inited = False
-        try:
-            for pd in config_manager.load_pairs():
-                if pd.get("remote") == pair.remote and pd.get("remote_path","") == pair.remote_path and pd.get("local_path") == pair.local_path:
-                    inited = bool(pd.get("initialized", False))
-                    break
-        except Exception:
-            pass
-        if not inited:
-            # Offer init-first choices
-            if not messagebox.askyesno(
-                "Pair not initialized",
-                "Эта пара ещё не инициализирована для bisync. Выполнить первичную инициализацию (resync)?\n\nYes — выполнить Init (resync)\nNo — показать сухой прогон Init (резюме)"
-            ):
-                # Dry-run Init (resync) to show plan
-                self._append_output(f"\n=== DRY-RUN INIT (bisync --resync): {pair.label()} ===\n")
-                qlog: queue.Queue = queue.Queue()
-                extra = self._collect_extra_args()
-                # Adjust if path points to a file
-                adj_path, adj_extra, _ = self._adjust_for_file_if_needed(pair.remote, pair.remote_path, extra)
-                def run_with_cb():
-                    rclone_service.bisync(f"{pair.remote}:{adj_path}", pair.dst(), dry_run=True, resync=True,
-                                           extra_args=adj_extra,
-                                           log_consumer=lambda line: qlog.put(line),
-                                           completion_callback=lambda rc: (qlog.put("\n[note] Это был сухой прогон инициализации. Для реальной инициализации выберите Init.\n"), qlog.put(None)))
-                threading.Thread(target=run_with_cb, daemon=True).start()
-                self._drain_log_queue(qlog)
-                return
-        # Normal preview for initialized
-        self._append_output(f"\n=== DRY-RUN (bisync): {pair.label()} ===\n")
-        qlog: queue.Queue = queue.Queue()
+        self._append_output(f"\n[preview] {pair.label()}\n")
+        
         extra = self._collect_extra_args()
-        adj_path, adj_extra, _ = self._adjust_for_file_if_needed(pair.remote, pair.remote_path, extra)
-        threading.Thread(target=lambda: rclone_service.bisync(f"{pair.remote}:{adj_path}", pair.dst(), dry_run=True, resync=False, extra_args=adj_extra, log_consumer=lambda line: qlog.put(line), completion_callback=lambda rc: (qlog.put(f"\n[exit code {rc}]\n"), qlog.put(None))), daemon=True).start()
-        self._drain_log_queue(qlog)
+        self._active_pair = idx
+        self._update_status("running", [pair.label()])
+        
+        # Adjust paths for files if needed (rclone bisync requires directories)
+        adjusted_src, adjusted_extra, is_file = self._adjust_for_file_if_needed(pair.remote, pair.remote_path, extra)
+        if is_file:
+            self._append_output(f"[preview] Detected file path, using parent directory with --include filter\n")
+        
+        def on_done(rc: int):
+            self._active_pair = None
+            self._update_status("idle")
+            if rc == 0:
+                self._append_output(f"[preview] {pair.label()} - completed successfully\n")
+                # Устанавливаем флаг завершения preview
+                pair.preview_completed = True
+                self._update_pairs_display()
+                self._save_pairs_to_config()
+            else:
+                self._append_output(f"[preview] {pair.label()} - failed (exit code {rc})\n")
+
+        def run_with_cb():
+            # Use adjusted source path and extra arguments
+            src_path = f"{pair.remote}:{adjusted_src}" if adjusted_src else f"{pair.remote}:"
+            rclone_service.bisync(
+                src_path, pair.dst(),
+                dry_run=True,
+                extra_args=adjusted_extra,
+                log_consumer=lambda x: self._append_output(x) if x is not None else None,
+                completion_callback=on_done
+            )
+        threading.Thread(target=run_with_cb, daemon=True).start()
 
     def _init_pair(self, idx: int):
-        if not messagebox.askyesno("Confirm init (resync)", "This will perform bisync --resync to initialize state. Continue?"):
+        if idx < 0 or idx >= len(self.pairs):
             return
         pair = self.pairs[idx]
-        self._append_output(f"\n=== INIT (bisync --resync): {pair.label()} ===\n")
-        qlog: queue.Queue = queue.Queue()
+        self._append_output(f"\n[init] {pair.label()}\n")
+        
         extra = self._collect_extra_args()
-        adj_path, adj_extra, _ = self._adjust_for_file_if_needed(pair.remote, pair.remote_path, extra)
+        self._active_pair = idx
+        self._update_status("running", [pair.label()])
+        
+        # Adjust paths for files if needed (rclone bisync requires directories)
+        adjusted_src, adjusted_extra, is_file = self._adjust_for_file_if_needed(pair.remote, pair.remote_path, extra)
+        if is_file:
+            self._append_output(f"[init] Detected file path, using parent directory with --include filter\n")
+        
         def on_done(rc: int):
-            # Mark as initialized on success (rc==0)
+            self._active_pair = None
+            self._update_status("idle")
             if rc == 0:
-                try:
-                    items = config_manager.load_pairs()
-                    for it in items:
-                        if it.get("remote") == pair.remote and it.get("remote_path","") == pair.remote_path and it.get("local_path") == pair.local_path:
-                            it["initialized"] = True
-                    config_manager.save_pairs(items)
-                except Exception:
-                    pass
+                self._append_output(f"[init] {pair.label()} - completed successfully\n")
+                # Устанавливаем флаг завершения init
+                pair.init_completed = True
+                self._update_pairs_display()
+                self._save_pairs_to_config()
+            else:
+                self._append_output(f"[init] {pair.label()} - failed (exit code {rc})\n")
+
         def run_with_cb():
-            rclone_service.bisync(f"{pair.remote}:{adj_path}", pair.dst(), dry_run=False, resync=True,
-                                   extra_args=adj_extra,
-                                   log_consumer=lambda line: qlog.put(line),
-                                   completion_callback=lambda rc: (qlog.put(f"\n[exit code {rc}]\n"), qlog.put(None), on_done(rc)))
+            # Use adjusted source path and extra arguments
+            src_path = f"{pair.remote}:{adjusted_src}" if adjusted_src else f"{pair.remote}:"
+            rclone_service.bisync(
+                src_path, pair.dst(),
+                resync=True,
+                extra_args=adjusted_extra,
+                log_consumer=lambda x: self._append_output(x) if x is not None else None,
+                completion_callback=on_done
+            )
         threading.Thread(target=run_with_cb, daemon=True).start()
-        self._drain_log_queue(qlog)
 
     def _sync_pair(self, idx: int):
-        if not messagebox.askyesno("Confirm sync", "This will perform real bisync (may delete or upload files). Continue?"):
+        if idx < 0 or idx >= len(self.pairs):
             return
         pair = self.pairs[idx]
-        self._append_output(f"\n=== SYNC NOW (bisync): {pair.label()} ===\n")
-        qlog: queue.Queue = queue.Queue()
+        self._append_output(f"\n[sync] {pair.label()}\n")
+        
         extra = self._collect_extra_args()
-        adj_path, adj_extra, is_file = self._adjust_for_file_if_needed(pair.remote, pair.remote_path, extra)
-        # For file-targeted sync, offer to bypass safety abort with --force
+        self._active_pair = idx
+        self._update_status("running", [pair.label()])
+        
+        # Adjust paths for files if needed (rclone bisync requires directories)
+        adjusted_src, adjusted_extra, is_file = self._adjust_for_file_if_needed(pair.remote, pair.remote_path, extra)
         if is_file:
-            if messagebox.askyesno("File sync",
-                                   "Вы выбрали синхронизацию одного файла. rclone bisync иногда прерывается по safety abort, когда все файлы в выборке изменены. Запустить с --force?\n\nYes — добавить --force\nNo — без --force"):
-                adj_extra = list(adj_extra) + ["--force"]
-        threading.Thread(target=lambda: rclone_service.bisync(f"{pair.remote}:{adj_path}", pair.dst(), dry_run=False, resync=False, extra_args=adj_extra, log_consumer=lambda line: qlog.put(line), completion_callback=lambda rc: (qlog.put(f"\n[exit code {rc}]\n"), qlog.put(None))), daemon=True).start()
-        self._drain_log_queue(qlog)
+            self._append_output(f"[sync] Detected file path, using parent directory with --include filter\n")
+        
+        def on_done(rc: int):
+            self._active_pair = None
+            self._update_status("idle")
+            if rc == 0:
+                self._append_output(f"[sync] {pair.label()} - completed successfully\n")
+                # Устанавливаем флаг завершения первой синхронизации
+                pair.first_sync_completed = True
+                self._update_pairs_display()
+                self._save_pairs_to_config()
+            else:
+                self._append_output(f"[sync] {pair.label()} - failed (exit code {rc})\n")
+
+        def run_with_cb():
+            # Use adjusted source path and extra arguments
+            src_path = f"{pair.remote}:{adjusted_src}" if adjusted_src else f"{pair.remote}:"
+            rclone_service.bisync(
+                src_path, pair.dst(),
+                extra_args=adjusted_extra,
+                log_consumer=lambda x: self._append_output(x) if x is not None else None,
+                completion_callback=on_done
+            )
+        threading.Thread(target=run_with_cb, daemon=True).start()
 
     # ---- systemd timer creation ----
     def _create_systemd_timer(self, idx: int):
@@ -970,9 +1231,6 @@ class RcloneGUI(tk.Tk):
         # Compose rclone command
         extra = self._collect_extra_args()
         adj_path, adj_extra, is_file = self._adjust_for_file_if_needed(pair.remote, pair.remote_path, extra)
-        if is_file:
-            # Для таймера точечной синхронизации добавляем --force, чтобы обходить safety abort
-            adj_extra = list(adj_extra) + ["--force"]
         cmd_parts: List[str] = [RCLONE_BIN, "bisync", f"{pair.remote}:{adj_path}", pair.dst(), "-vv", "--stats-one-line"]
         cmd_parts += adj_extra
         exec_start = " ".join(shlex.quote(x) for x in cmd_parts)
@@ -1076,22 +1334,69 @@ class RcloneGUI(tk.Tk):
             messagebox.showwarning("systemd", f"Возможно, таймер не был активен.\n\n{''.join(out_msgs)}")
 
     def _preview_all(self):
+        if not self.pairs:
+            return
+        self._append_output(f"\n[preview] All pairs ({len(self.pairs)})\n")
+        self._update_status("running", [f"{len(self.pairs)} pairs"])
         for i in range(len(self.pairs)):
             self._preview_pair(i)
 
     def _init_all(self):
+        if not self.pairs:
+            return
+        self._append_output(f"\n[init] All pairs ({len(self.pairs)})\n")
+        self._update_status("running", [f"{len(self.pairs)} pairs"])
         for i in range(len(self.pairs)):
             self._init_pair(i)
 
     def _sync_all(self):
-        if not messagebox.askyesno("Confirm ALL sync", "Run real bisync for ALL pairs? This may delete files."):
+        if not self.pairs:
             return
+        self._append_output(f"\n[sync] All pairs ({len(self.pairs)})\n")
+        self._update_status("running", [f"{len(self.pairs)} pairs"])
         for i in range(len(self.pairs)):
             self._sync_pair(i)
 
     def _stop_active(self):
         rclone_service.terminate_active()
         self._append_output("\n[requested to stop active rclone process]\n")
+        self._update_status("idle")
+
+    def _update_status(self, status: str, active_ops: List[str] = None):
+        """Update status and progress display"""
+        if status == "idle":
+            self.status_label.config(text=self._tr("status_idle"))
+            self.progress_bar.stop()
+            self.progress_bar.configure(mode='determinate', value=0)
+            self.active_ops_label.config(text="")
+        elif status == "running":
+            self.status_label.config(text=self._tr("status_running"))
+            self.progress_bar.configure(mode='indeterminate')
+            self.progress_bar.start(10)
+            if active_ops:
+                ops_text = ", ".join(active_ops[:3])  # Show first 3 operations
+                if len(active_ops) > 3:
+                    ops_text += f" (+{len(active_ops) - 3} more)"
+                self.active_ops_label.config(text=ops_text)
+        elif status == "stopping":
+            self.status_label.config(text=self._tr("status_stopping"))
+            self.progress_bar.stop()
+            self.progress_bar.configure(mode='determinate', value=0)
+            self.active_ops_label.config(text="")
+        
+        # Update scroll region to ensure all content is accessible
+        self.main_canvas.update_idletasks()
+        self.main_canvas.configure(scrollregion=self.main_canvas.bbox("all"))
+
+    def _get_active_operations(self) -> List[str]:
+        """Get list of currently active operations"""
+        active_ops = []
+        for i, pair in enumerate(self.pairs):
+            # Check if this pair is currently being processed
+            # This is a simple implementation - in a real app you'd track process IDs
+            if hasattr(self, '_active_pair') and self._active_pair == i:
+                active_ops.append(pair.label())
+        return active_ops
 
     # ---- Log handling ----
     def _drain_log_queue(self, q: queue.Queue):
@@ -1108,8 +1413,13 @@ class RcloneGUI(tk.Tk):
         self.after(0, poll)
 
     def _append_output(self, text: str):
-        self.output.insert(tk.END, text)
-        self.output.see(tk.END)
+        if hasattr(self, 'output') and self.output:
+            self.output.insert(tk.END, text)
+            self.output.see(tk.END)
+            
+            # Update scroll region when new content is added
+            self.main_canvas.update_idletasks()
+            self.main_canvas.configure(scrollregion=self.main_canvas.bbox("all"))
 
     def _save_log(self):
         path = filedialog.asksaveasfilename(defaultextension=".log", filetypes=[("Log files", "*.log"), ("All files", "*.*")])
@@ -1155,6 +1465,7 @@ class RcloneGUI(tk.Tk):
                 "В вашей версии rclone может отсутствовать команда bisync. Обновите rclone до актуальной версии.",
             )
         # finally list root
+        self._refresh_remotes()
         self._refresh_remote_list()
 
     # ---- Config helpers ----
@@ -1163,43 +1474,110 @@ class RcloneGUI(tk.Tk):
         # Обобщённый мастер: просто открыть rclone config
         _open_rclone_config()
 
+    def _deduplicate_pairs(self, pairs: List[SyncPair]) -> List[SyncPair]:
+        """Удаляет дубликаты пар, сохраняя порядок и последние статусы"""
+        seen_keys = set()
+        unique_pairs = []
+        
+        # Проходим по парам в обратном порядке, чтобы сохранить последние статусы
+        for pair in reversed(pairs):
+            key = pair.key()
+            if key not in seen_keys:
+                seen_keys.add(key)
+                unique_pairs.insert(0, pair)  # Вставляем в начало для сохранения порядка
+        
+        return unique_pairs
+
+    def _pair_to_dict(self, pair: SyncPair) -> Dict[str, Any]:
+        """Преобразует SyncPair в словарь для сохранения"""
+        return {
+            "remote": pair.remote,
+            "remote_path": pair.remote_path,
+            "local_path": pair.local_path,
+            "preview_completed": pair.preview_completed,
+            "init_completed": pair.init_completed,
+            "first_sync_completed": pair.first_sync_completed
+        }
+
     def _save_pairs_to_config(self) -> None:
-        data: List[Dict[str, Any]] = []
-        # Load existing to preserve flags
+        """Сохраняет пары в конфигурацию с дедупликацией"""
         try:
-            existing = {f"{p.get('remote','')}|{p.get('remote_path','')}|{p.get('local_path','')}": p for p in config_manager.load_pairs()}
-        except Exception:
-            existing = {}
-        for p in self.pairs:
-            key = p.key()
-            item = existing.get(key, {})
-            item.update({
-                "remote": p.remote,
-                "remote_path": p.remote_path,
-                "local_path": p.local_path,
-            })
-            data.append(item)
-        try:
+            # Дедупликация перед сохранением
+            unique_pairs = self._deduplicate_pairs(self.pairs)
+            
+            # Преобразование в словари
+            data = [self._pair_to_dict(p) for p in unique_pairs]
+            
+            # Сохранение через config_manager
             config_manager.save_pairs(data)
-        except Exception:
-            pass
+            
+            # Логирование операции
+            if len(unique_pairs) != len(self.pairs):
+                removed_count = len(self.pairs) - len(unique_pairs)
+                self._append_output(f"[info] Removed {removed_count} duplicate pairs before saving\n")
+            
+        except Exception as e:
+            self._append_output(f"[error] Failed to save config: {e}\n")
 
     def _load_pairs_from_config(self) -> None:
+        """Загружает пары из конфигурации с улучшенной обработкой дубликатов"""
         try:
             data = config_manager.load_pairs()
-        except Exception:
+        except Exception as e:
+            self._append_output(f"[error] Failed to load config: {e}\n")
             data = []
+        
         if not data:
             return
+        
+        # Очищаем существующие пары
+        self.pairs.clear()
+        
+        # Загружаем пары, пропуская дубликаты
+        seen_keys = set()
+        loaded_count = 0
+        duplicate_count = 0
+        
         for pd in data:
             try:
-                p = SyncPair(remote=str(pd.get("remote", DEFAULT_REMOTE_NAME)),
-                             remote_path=str(pd.get("remote_path", "")),
-                             local_path=str(pd.get("local_path", os.path.expanduser("~/YandexDisk"))))
+                # Создаем ключ для проверки уникальности
+                key = f"{pd.get('remote', '')}|{pd.get('remote_path', '')}|{pd.get('local_path', '')}"
+                
+                # Пропускаем дубликаты
+                if key in seen_keys:
+                    duplicate_count += 1
+                    continue
+                seen_keys.add(key)
+                
+                # Создаем объект SyncPair с загруженными статусами
+                p = SyncPair(
+                    remote=str(pd.get("remote", DEFAULT_REMOTE_NAME)),
+                    remote_path=str(pd.get("remote_path", "")),
+                    local_path=str(pd.get("local_path", os.path.expanduser("~/YandexDisk"))),
+                    preview_completed=bool(pd.get("preview_completed", False)),
+                    init_completed=bool(pd.get("init_completed", False)),
+                    first_sync_completed=bool(pd.get("first_sync_completed", False))
+                )
                 self.pairs.append(p)
-                self.pairs_list.insert(tk.END, p.label())
-            except Exception:
+                loaded_count += 1
+                
+            except Exception as e:
+                self._append_output(f"[error] Failed to load pair: {e}\n")
                 continue
+        
+        # Логируем результаты загрузки
+        if duplicate_count > 0:
+            self._append_output(f"[info] Loaded {loaded_count} pairs, skipped {duplicate_count} duplicates\n")
+        else:
+            self._append_output(f"[info] Loaded {loaded_count} pairs from configuration\n")
+        
+        # Обновляем отображение
+        self._update_pairs_display()
+        
+        # Если были дубликаты, сохраняем очищенную конфигурацию
+        if duplicate_count > 0:
+            self._append_output(f"[info] Cleaning up configuration file...\n")
+            self._save_pairs_to_config()
 
     def _list_remotes_dialog(self):
         rems = list_remotes()
@@ -1237,6 +1615,41 @@ class RcloneGUI(tk.Tk):
         lb.delete(0, tk.END)
         for r in list_remotes():
             lb.insert(tk.END, r)
+
+    def _cleanup_config_duplicates(self):
+        """Принудительно очищает дубликаты в конфигурации"""
+        try:
+            # Загружаем текущую конфигурацию
+            data = config_manager.load_pairs()
+            if not data:
+                self._append_output("[info] No configuration data to clean up\n")
+                return
+            
+            # Подсчитываем дубликаты
+            seen_keys = set()
+            unique_data = []
+            duplicate_count = 0
+            
+            for pd in data:
+                key = f"{pd.get('remote', '')}|{pd.get('remote_path', '')}|{pd.get('local_path', '')}"
+                if key in seen_keys:
+                    duplicate_count += 1
+                    continue
+                seen_keys.add(key)
+                unique_data.append(pd)
+            
+            if duplicate_count > 0:
+                # Сохраняем очищенную конфигурацию
+                config_manager.save_pairs(unique_data)
+                self._append_output(f"[info] Cleaned up {duplicate_count} duplicate pairs from configuration\n")
+                
+                # Перезагружаем пары в интерфейсе
+                self._load_pairs_from_config()
+            else:
+                self._append_output("[info] No duplicates found in configuration\n")
+                
+        except Exception as e:
+            self._append_output(f"[error] Failed to cleanup configuration: {e}\n")
 
     def _set_default_remote(self):
         # Simple chooser based on current list

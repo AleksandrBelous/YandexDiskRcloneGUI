@@ -37,14 +37,76 @@ def _save_json(data: Dict[str, Any]) -> None:
 
 
 def load_pairs() -> List[Dict[str, Any]]:
-    data = _load_json()
-    pairs = data.get("pairs", [])
-    if isinstance(pairs, list):
-        return [p for p in pairs if isinstance(p, dict)]
-    return []
+    """Загружает пары с улучшенной обработкой ошибок"""
+    try:
+        data = _load_json()
+        pairs = data.get("pairs", [])
+        
+        if not isinstance(pairs, list):
+            return []
+        
+        # Фильтруем только валидные пары
+        valid_pairs = []
+        for i, pair in enumerate(pairs):
+            if not isinstance(pair, dict):
+                continue
+            
+            # Проверяем обязательные поля
+            if "remote" not in pair or "local_path" not in pair:
+                continue
+            
+            # Проверяем типы полей
+            if not isinstance(pair["remote"], str) or not isinstance(pair["local_path"], str):
+                continue
+            
+            # Проверяем опциональные поля
+            if "remote_path" in pair and not isinstance(pair["remote_path"], str):
+                pair["remote_path"] = ""
+            if "preview_completed" in pair and not isinstance(pair["preview_completed"], bool):
+                pair["preview_completed"] = False
+            if "init_completed" in pair and not isinstance(pair["init_completed"], bool):
+                pair["init_completed"] = False
+            if "first_sync_completed" in pair and not isinstance(pair["first_sync_completed"], bool):
+                pair["first_sync_completed"] = False
+            
+            valid_pairs.append(pair)
+        
+        return valid_pairs
+        
+    except Exception as e:
+        # В случае ошибки возвращаем пустой список
+        return []
 
 
 def save_pairs(pairs: List[Dict[str, Any]]) -> None:
+    """Сохраняет пары с валидацией входных данных"""
+    # Валидация входных данных
+    if not isinstance(pairs, list):
+        raise ValueError("pairs must be a list")
+    
+    # Проверка структуры каждой пары
+    for i, pair in enumerate(pairs):
+        if not isinstance(pair, dict):
+            raise ValueError(f"pair at index {i} must be a dictionary")
+        
+        # Проверка обязательных полей
+        required_fields = ["remote", "local_path"]
+        for field in required_fields:
+            if field not in pair:
+                raise ValueError(f"pair at index {i} missing required field: {field}")
+            if not isinstance(pair[field], str):
+                raise ValueError(f"pair at index {i} field {field} must be a string")
+        
+        # Проверка опциональных полей
+        optional_fields = ["remote_path", "preview_completed", "init_completed", "first_sync_completed"]
+        for field in optional_fields:
+            if field in pair:
+                if field == "remote_path" and not isinstance(pair[field], str):
+                    raise ValueError(f"pair at index {i} field {field} must be a string")
+                elif field in ["preview_completed", "init_completed", "first_sync_completed"] and not isinstance(pair[field], bool):
+                    raise ValueError(f"pair at index {i} field {field} must be a boolean")
+    
+    # Сохранение с валидацией
     data = _load_json()
     data["pairs"] = pairs
     _save_json(data)
