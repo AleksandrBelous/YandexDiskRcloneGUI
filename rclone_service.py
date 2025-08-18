@@ -61,16 +61,16 @@ _active_process: Optional[RcloneProcess] = None
 
 
 def bisync(
-    path1: str,
-    path2: str,
-    *,
-    dry_run: bool = False,
-    resync: bool = False,
-    extra_args: Optional[List[str]] = None,
-    log_consumer=None,
-    completion_callback: Optional[Callable[[int], None]] = None,
-    progress_mode: bool = False,
-) -> RcloneProcess:
+        path1: str,
+        path2: str,
+        *,
+        dry_run: bool = False,
+        resync: bool = False,
+        extra_args: Optional[List[str]] = None,
+        log_consumer=None,
+        completion_callback: Optional[Callable[[int], None]] = None,
+        progress_mode: bool = False,
+        ) -> RcloneProcess:
     global _active_process
     args: List[str] = [RCLONE_BIN, "bisync", path1, path2, "-vv", "--stats-one-line"]
     if dry_run:
@@ -117,6 +117,7 @@ def bisync(
                     log_consumer(None)
                 except Exception:
                     pass
+
         import threading
         threading.Thread(target=_drain, daemon=True).start()
     else:
@@ -124,6 +125,7 @@ def bisync(
         def _wait():
             rc = pop.wait()
             _finish(rc)
+
         import threading
         threading.Thread(target=_wait, daemon=True).start()
 

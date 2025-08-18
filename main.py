@@ -53,201 +53,201 @@ DEFAULT_REMOTE_NAME = "yandex"
 
 # ---------------------------- I18N ----------------------------
 I18N: Dict[str, Dict[str, str]] = {
-    "en": {
-        "title": "Rclone Yandex Disk – selective bisync GUI",
-        "menu_file": "File",
-        "menu_tools": "Tools",
-        "menu_help": "Help",
-        "menu_lang": "Language",
-        "file_open_rclone_config": "Open rclone config…",
-        "file_detect_rclone_conf": "Detect rclone.conf",
-        "file_save_log": "Save log…",
-        "file_quit": "Quit",
-        "tools_create_remote": "Create remote (wizard)",
-        "tools_list_select": "List/Select remotes…",
-        "tools_set_default": "Set default remote (app)…",
-        "tools_cleanup_duplicates": "Clean up duplicates",
-        "help_quick": "Quick Help",
-        "lang_ru": "Русский",
-        "lang_en": "English",
-        "frame_remote": "Remote browser",
-        "frame_pairs": "Build sync pairs (remote ↔ local)",
-        "frame_selected": "Selected sync pairs",
-        "frame_opts": "Extra rclone options",
-        "frame_logs": "Output / Logs (rclone -vv)",
-        "label_remote": "Remote:",
-        "label_path": "Path:",
-        "btn_refresh": "Refresh",
-        "btn_list": "List",
-        "btn_up": "Up",
-        "label_local": "Local target:",
-        "btn_choose": "Choose…",
-        "btn_create_folder": "Create folder",
-        "btn_add_pair": "Add pair from current path",
-        "opt_include": "--include:",
-        "opt_exclude": "--exclude:",
-        "opt_include_from": "--include-from:",
-        "opt_exclude_from": "--exclude-from:",
-        "opt_bwlimit": "--bwlimit:",
-        "opt_transfers": "--transfers:",
-        "opt_checkers": "--checkers:",
-        "opt_force": "--force",
-        "act_preview_all": "Preview ALL (dry-run)",
-        "act_init_all": "Init ALL (resync)",
-        "act_sync_all": "Sync ALL now",
-        "act_stop": "Stop",
-        "tip_title": "Hint",
-        "tip_remote": "Select an rclone remote. Use Tools → List/Select to pick one. Example: myremote.",
-        "tip_path": "Browse inside the remote. Click List to load contents, Up to go one level up. Example: Photos/2024.",
-        "tip_local": "Choose a local folder to sync with the selected remote path. Example: ~/YandexDisk/Photos.",
-        "tip_choose": "Open a directory picker to choose local target. Example: select ~/YandexDisk.",
-        "tip_create_folder": "Create the local target folder if it doesn't exist. Example: make ~/YandexDisk/Docs.",
-        "tip_add_pair": "Add a sync pair: current remote path ↔ local folder. Example: myremote:Docs ↔ ~/YandexDisk/Docs.",
-        "tip_pairs": "Right-click a pair for actions: Preview (dry-run), Init (--resync), Sync (real), Remove.",
-        "tip_include": "Include pattern for rclone filters (e.g., *.jpg or Docs/**).",
-        "tip_exclude": "Exclude pattern for rclone filters (e.g., *.tmp or Cache/**).",
-        "tip_include_from": "Path to file with include patterns (one per line). Example file: patterns.txt with lines: *.jpg\nDocs/**",
-        "tip_exclude_from": "Path to file with exclude patterns (one per line). Example: .rclone-ignore.",
-        "tip_bwlimit": "Bandwidth limit (e.g., 10M, 1G).",
-        "tip_transfers": "Number of parallel transfers. Example: 4.",
-        "tip_checkers": "Number of checkers (parallel hash calculations)",
-        "tip_force": "Force synchronization even if it would destroy data. Use with caution!",
-        "tip_progress": "Show detailed progress with transfer speeds and ETA",
-        "tip_actions": "Preview simulates changes; Init performs first-time --resync; Sync performs real bisync; Stop cancels running process.",
-        "tip_refresh": "Reload the list of available remotes from rclone.",
-        "tip_list": "List the contents of the current path inside the selected remote.",
-        "tip_up": "Go one level up in the current path.",
-        "tip_preview": "Run rclone bisync --dry-run to preview planned changes without modifying files.",
-        "tip_init": "Initialize a pair using rclone bisync --resync (first-time run to align both sides).",
-        "tip_sync": "Run real rclone bisync to synchronize changes both ways.",
-        "tip_stop": "Request to stop the currently running rclone process.",
-        "quick_help": """Top: choose remote and path (List/Up).\nMiddle: choose Local target, then Add pair.\nPairs: right-click actions.\nOptions: filters and performance.\nFile → Save log. Tools → Create/List remotes.""",
-        "btn_select": "Select",
-        "tip_select": "Select the highlighted entry: folder or file path will be placed in Path.",
-        "ctx_use_folder": "Add folder to path",
-        "ctx_include_file": "Add file to path",
-        "ctx_add_folder": "Add folder to path",
-        "ctx_add_file": "Add file to path",
-        "ctx_use_folder": "Add folder to path",
-        "ctx_include_file": "Add file to path",
-        "btn_reset": "Reset",
-        "frame_progress": "Progress",
-        "status_idle": "Idle",
-        "status_running": "Running",
-        "status_stopping": "Stopping",
-        "opt_progress": "Progress mode",
-        "col_remote": "Remote",
-        "col_remote_path": "Remote Path",
-        "col_local_path": "Local Path",
-        "col_status": "Status",
-        "status_not_started": "Not started",
-        "status_preview": "Preview",
-        "status_init": "Init",
-        "status_first_sync": "First Sync",
-        "ctx_preview": "Preview (dry-run)",
-        "ctx_init": "Init (resync)",
-        "ctx_sync": "Sync now",
-        "ctx_create_timer": "Create systemd timer…",
-        "ctx_remove_timer": "Remove systemd timer…",
-        "ctx_remove": "Remove",
-    },
-    "ru": {
-        "title": "Rclone Yandex Disk – выборочная двусторонняя синхронизация",
-        "menu_file": "Файл",
-        "menu_tools": "Инструменты",
-        "menu_help": "Справка",
-        "menu_lang": "Язык",
-        "file_open_rclone_config": "Открыть rclone config…",
-        "file_detect_rclone_conf": "Путь к rclone.conf",
-        "file_save_log": "Сохранить лог…",
-        "file_quit": "Выход",
-        "tools_create_remote": "Создать remote (мастер)",
-        "tools_list_select": "Список/выбор remote…",
-        "tools_set_default": "Сделать remote по умолчанию…",
-        "tools_cleanup_duplicates": "Очистить дубликаты",
-        "help_quick": "Краткая справка",
-        "lang_ru": "Русский",
-        "lang_en": "English",
-        "frame_remote": "Обозреватель удалённого хранилища",
-        "frame_pairs": "Сборка пар синхронизации (удалённый ↔ локальный)",
-        "frame_selected": "Выбранные пары",
-        "frame_opts": "Дополнительные опции rclone",
-        "frame_logs": "Вывод / Логи (rclone -vv)",
-        "label_remote": "Удалённый:",
-        "label_path": "Путь:",
-        "btn_refresh": "Обновить",
-        "btn_list": "Показать",
-        "btn_up": "Вверх",
-        "label_local": "Локальная папка:",
-        "btn_choose": "Выбрать…",
-        "btn_create_folder": "Создать папку",
-        "btn_add_pair": "Добавить пару из текущего пути",
-        "opt_include": "--include:",
-        "opt_exclude": "--exclude:",
-        "opt_include_from": "--include-from:",
-        "opt_exclude_from": "--exclude-from:",
-        "opt_bwlimit": "--bwlimit:",
-        "opt_transfers": "--transfers:",
-        "opt_checkers": "--checkers:",
-        "opt_force": "--force",
-        "act_preview_all": "Предпросмотр (все)",
-        "act_init_all": "Инициализация (все)",
-        "act_sync_all": "Синхронизировать (все)",
-        "act_stop": "Остановить",
-        "tip_title": "Подсказка",
-        "tip_remote": "Выберите remote rclone. Меню Инструменты → Список/выбор — для смены. Пример: myremote.",
-        "tip_path": "Переход по каталогу внутри удалённого. Нажмите Показать для загрузки, Вверх — на уровень выше. Пример: Photos/2024.",
-        "tip_local": "Укажите локальную папку для синхронизации с выбранным путём в облаке. Пример: ~/YandexDisk/Photos.",
-        "tip_choose": "Открыть диалог выбора локальной папки. Пример: выбрать ~/YandexDisk.",
-        "tip_create_folder": "Создать локальную папку, если она отсутствует. Пример: ~/YandexDisk/Docs.",
-        "tip_add_pair": "Добавить пару синхронизации: текущий путь в облаке ↔ локальная папка. Пример: myremote:Docs ↔ ~/YandexDisk/Docs.",
-        "tip_pairs": "ПКМ по паре: Предпросмотр (dry-run), Инициализация (--resync), Синхронизация (реально), Удалить.",
-        "tip_include": "Шаблон включения для фильтров (например, *.jpg или Docs/**).",
-        "tip_exclude": "Шаблон исключения для фильтров (например, *.tmp или Cache/**).",
-        "tip_include_from": "Путь к файлу с шаблонами включения (по одному в строке). Пример: patterns.txt со строками: *.jpg\nDocs/**",
-        "tip_exclude_from": "Путь к файлу с шаблонами исключения (по одному в строке). Пример: .rclone-ignore.",
-        "tip_bwlimit": "Ограничение скорости (например, 10M, 1G).",
-        "tip_transfers": "Количество параллельных передач. Пример: 4.",
-        "tip_checkers": "Количество параллельных проверок. Пример: 8.",
-        "tip_force": "Принудительная синхронизация даже если это может уничтожить данные. Используйте с осторожностью!",
-        "tip_progress": "Показывать подробный прогресс с скоростями передачи и ETA",
-        "tip_actions": "Предпросмотр — симуляция; Инициализация — первичный --resync; Синхронизация — реальный bisync; Остановить — отмена процесса.",
-        "tip_refresh": "Обновить список доступных remotes из rclone.",
-        "tip_list": "Показать содержимое текущего пути в удалённом хранилище.",
-        "tip_up": "Подняться на один уровень выше в структуре каталогов.",
-        "tip_preview": "Показать что изменится без внесения изменений (dry-run).",
-        "tip_init": "Выполнить начальную синхронизацию (--resync).",
-        "tip_sync": "Выполнить двустороннюю синхронизацию.",
-        "tip_stop": "Остановить выполняющиеся операции.",
-        "quick_help": """Вверху: выбор удалённого и пути (Показать/Вверх).\nСередина: выберите локальную папку и добавьте пару.\nПары: ПКМ для действий.\nОпции: фильтры и производительность.\nФайл → Сохранить лог. Инструменты → Создать/Список remotes.""",
-        "btn_select": "Выбрать",
-        "tip_select": "Выбрать выделенный элемент: путь до папки или файла будет подставлен в поле Путь.",
-        "ctx_use_folder": "Добавить папку в Путь",
-        "ctx_include_file": "Добавить файл в Путь",
-        "ctx_add_folder": "Добавить папку в Путь",
-        "ctx_add_file": "Добавить файл в Путь",
-        "btn_reset": "Сброс",
-        "frame_progress": "Прогресс",
-        "status_idle": "Ожидание",
-        "status_running": "Выполнение",
-        "status_stopping": "Остановка",
-        "opt_progress": "Режим прогресса",
-        "col_remote": "Удалённый",
-        "col_remote_path": "Удалённый путь",
-        "col_local_path": "Локальный путь",
-        "col_status": "Статус",
-        "status_not_started": "Не начато",
-        "status_preview": "Предпросмотр",
-        "status_init": "Инициализация",
-        "status_first_sync": "Первая синхронизация",
-        "ctx_preview": "Предпросмотр (dry-run)",
-        "ctx_init": "Инициализация (resync)",
-        "ctx_sync": "Синхронизировать сейчас",
-        "ctx_create_timer": "Создать systemd таймер…",
-        "ctx_remove_timer": "Удалить systemd таймер…",
-        "ctx_remove": "Удалить",
-    }
-}
+        "en": {
+                "title"                   : "Rclone Yandex Disk – selective bisync GUI",
+                "menu_file"               : "File",
+                "menu_tools"              : "Tools",
+                "menu_help"               : "Help",
+                "menu_lang"               : "Language",
+                "file_open_rclone_config" : "Open rclone config…",
+                "file_detect_rclone_conf" : "Detect rclone.conf",
+                "file_save_log"           : "Save log…",
+                "file_quit"               : "Quit",
+                "tools_create_remote"     : "Create remote (wizard)",
+                "tools_list_select"       : "List/Select remotes…",
+                "tools_set_default"       : "Set default remote (app)…",
+                "tools_cleanup_duplicates": "Clean up duplicates",
+                "help_quick"              : "Quick Help",
+                "lang_ru"                 : "Русский",
+                "lang_en"                 : "English",
+                "frame_remote"            : "Remote browser",
+                "frame_pairs"             : "Build sync pairs (remote ↔ local)",
+                "frame_selected"          : "Selected sync pairs",
+                "frame_opts"              : "Extra rclone options",
+                "frame_logs"              : "Output / Logs (rclone -vv)",
+                "label_remote"            : "Remote:",
+                "label_path"              : "Path:",
+                "btn_refresh"             : "Refresh",
+                "btn_list"                : "List",
+                "btn_up"                  : "Up",
+                "label_local"             : "Local target:",
+                "btn_choose"              : "Choose…",
+                "btn_create_folder"       : "Create folder",
+                "btn_add_pair"            : "Add pair from current path",
+                "opt_include"             : "--include:",
+                "opt_exclude"             : "--exclude:",
+                "opt_include_from"        : "--include-from:",
+                "opt_exclude_from"        : "--exclude-from:",
+                "opt_bwlimit"             : "--bwlimit:",
+                "opt_transfers"           : "--transfers:",
+                "opt_checkers"            : "--checkers:",
+                "opt_force"               : "--force",
+                "act_preview_all"         : "Preview ALL (dry-run)",
+                "act_init_all"            : "Init ALL (resync)",
+                "act_sync_all"            : "Sync ALL now",
+                "act_stop"                : "Stop",
+                "tip_title"               : "Hint",
+                "tip_remote"              : "Select an rclone remote. Use Tools → List/Select to pick one. Example: myremote.",
+                "tip_path"                : "Browse inside the remote. Click List to load contents, Up to go one level up. Example: Photos/2024.",
+                "tip_local"               : "Choose a local folder to sync with the selected remote path. Example: ~/YandexDisk/Photos.",
+                "tip_choose"              : "Open a directory picker to choose local target. Example: select ~/YandexDisk.",
+                "tip_create_folder"       : "Create the local target folder if it doesn't exist. Example: make ~/YandexDisk/Docs.",
+                "tip_add_pair"            : "Add a sync pair: current remote path ↔ local folder. Example: myremote:Docs ↔ ~/YandexDisk/Docs.",
+                "tip_pairs"               : "Right-click a pair for actions: Preview (dry-run), Init (--resync), Sync (real), Remove.",
+                "tip_include"             : "Include pattern for rclone filters (e.g., *.jpg or Docs/**).",
+                "tip_exclude"             : "Exclude pattern for rclone filters (e.g., *.tmp or Cache/**).",
+                "tip_include_from"        : "Path to file with include patterns (one per line). Example file: patterns.txt with lines: *.jpg\nDocs/**",
+                "tip_exclude_from"        : "Path to file with exclude patterns (one per line). Example: .rclone-ignore.",
+                "tip_bwlimit"             : "Bandwidth limit (e.g., 10M, 1G).",
+                "tip_transfers"           : "Number of parallel transfers. Example: 4.",
+                "tip_checkers"            : "Number of checkers (parallel hash calculations)",
+                "tip_force"               : "Force synchronization even if it would destroy data. Use with caution!",
+                "tip_progress"            : "Show detailed progress with transfer speeds and ETA",
+                "tip_actions"             : "Preview simulates changes; Init performs first-time --resync; Sync performs real bisync; Stop cancels running process.",
+                "tip_refresh"             : "Reload the list of available remotes from rclone.",
+                "tip_list"                : "List the contents of the current path inside the selected remote.",
+                "tip_up"                  : "Go one level up in the current path.",
+                "tip_preview"             : "Run rclone bisync --dry-run to preview planned changes without modifying files.",
+                "tip_init"                : "Initialize a pair using rclone bisync --resync (first-time run to align both sides).",
+                "tip_sync"                : "Run real rclone bisync to synchronize changes both ways.",
+                "tip_stop"                : "Request to stop the currently running rclone process.",
+                "quick_help"              : """Top: choose remote and path (List/Up).\nMiddle: choose Local target, then Add pair.\nPairs: right-click actions.\nOptions: filters and performance.\nFile → Save log. Tools → Create/List remotes.""",
+                "btn_select"              : "Select",
+                "tip_select"              : "Select the highlighted entry: folder or file path will be placed in Path.",
+                "ctx_use_folder"          : "Add folder to path",
+                "ctx_include_file"        : "Add file to path",
+                "ctx_add_folder"          : "Add folder to path",
+                "ctx_add_file"            : "Add file to path",
+                "ctx_use_folder"          : "Add folder to path",
+                "ctx_include_file"        : "Add file to path",
+                "btn_reset"               : "Reset",
+                "frame_progress"          : "Progress",
+                "status_idle"             : "Idle",
+                "status_running"          : "Running",
+                "status_stopping"         : "Stopping",
+                "opt_progress"            : "Progress mode",
+                "col_remote"              : "Remote",
+                "col_remote_path"         : "Remote Path",
+                "col_local_path"          : "Local Path",
+                "col_status"              : "Status",
+                "status_not_started"      : "Not started",
+                "status_preview"          : "Preview",
+                "status_init"             : "Init",
+                "status_first_sync"       : "First Sync",
+                "ctx_preview"             : "Preview (dry-run)",
+                "ctx_init"                : "Init (resync)",
+                "ctx_sync"                : "Sync now",
+                "ctx_create_timer"        : "Create systemd timer…",
+                "ctx_remove_timer"        : "Remove systemd timer…",
+                "ctx_remove"              : "Remove",
+                },
+        "ru": {
+                "title"                   : "Rclone Yandex Disk – выборочная двусторонняя синхронизация",
+                "menu_file"               : "Файл",
+                "menu_tools"              : "Инструменты",
+                "menu_help"               : "Справка",
+                "menu_lang"               : "Язык",
+                "file_open_rclone_config" : "Открыть rclone config…",
+                "file_detect_rclone_conf" : "Путь к rclone.conf",
+                "file_save_log"           : "Сохранить лог…",
+                "file_quit"               : "Выход",
+                "tools_create_remote"     : "Создать remote (мастер)",
+                "tools_list_select"       : "Список/выбор remote…",
+                "tools_set_default"       : "Сделать remote по умолчанию…",
+                "tools_cleanup_duplicates": "Очистить дубликаты",
+                "help_quick"              : "Краткая справка",
+                "lang_ru"                 : "Русский",
+                "lang_en"                 : "English",
+                "frame_remote"            : "Обозреватель удалённого хранилища",
+                "frame_pairs"             : "Сборка пар синхронизации (удалённый ↔ локальный)",
+                "frame_selected"          : "Выбранные пары",
+                "frame_opts"              : "Дополнительные опции rclone",
+                "frame_logs"              : "Вывод / Логи (rclone -vv)",
+                "label_remote"            : "Удалённый:",
+                "label_path"              : "Путь:",
+                "btn_refresh"             : "Обновить",
+                "btn_list"                : "Показать",
+                "btn_up"                  : "Вверх",
+                "label_local"             : "Локальная папка:",
+                "btn_choose"              : "Выбрать…",
+                "btn_create_folder"       : "Создать папку",
+                "btn_add_pair"            : "Добавить пару из текущего пути",
+                "opt_include"             : "--include:",
+                "opt_exclude"             : "--exclude:",
+                "opt_include_from"        : "--include-from:",
+                "opt_exclude_from"        : "--exclude-from:",
+                "opt_bwlimit"             : "--bwlimit:",
+                "opt_transfers"           : "--transfers:",
+                "opt_checkers"            : "--checkers:",
+                "opt_force"               : "--force",
+                "act_preview_all"         : "Предпросмотр (все)",
+                "act_init_all"            : "Инициализация (все)",
+                "act_sync_all"            : "Синхронизировать (все)",
+                "act_stop"                : "Остановить",
+                "tip_title"               : "Подсказка",
+                "tip_remote"              : "Выберите remote rclone. Меню Инструменты → Список/выбор — для смены. Пример: myremote.",
+                "tip_path"                : "Переход по каталогу внутри удалённого. Нажмите Показать для загрузки, Вверх — на уровень выше. Пример: Photos/2024.",
+                "tip_local"               : "Укажите локальную папку для синхронизации с выбранным путём в облаке. Пример: ~/YandexDisk/Photos.",
+                "tip_choose"              : "Открыть диалог выбора локальной папки. Пример: выбрать ~/YandexDisk.",
+                "tip_create_folder"       : "Создать локальную папку, если она отсутствует. Пример: ~/YandexDisk/Docs.",
+                "tip_add_pair"            : "Добавить пару синхронизации: текущий путь в облаке ↔ локальная папка. Пример: myremote:Docs ↔ ~/YandexDisk/Docs.",
+                "tip_pairs"               : "ПКМ по паре: Предпросмотр (dry-run), Инициализация (--resync), Синхронизация (реально), Удалить.",
+                "tip_include"             : "Шаблон включения для фильтров (например, *.jpg или Docs/**).",
+                "tip_exclude"             : "Шаблон исключения для фильтров (например, *.tmp или Cache/**).",
+                "tip_include_from"        : "Путь к файлу с шаблонами включения (по одному в строке). Пример: patterns.txt со строками: *.jpg\nDocs/**",
+                "tip_exclude_from"        : "Путь к файлу с шаблонами исключения (по одному в строке). Пример: .rclone-ignore.",
+                "tip_bwlimit"             : "Ограничение скорости (например, 10M, 1G).",
+                "tip_transfers"           : "Количество параллельных передач. Пример: 4.",
+                "tip_checkers"            : "Количество параллельных проверок. Пример: 8.",
+                "tip_force"               : "Принудительная синхронизация даже если это может уничтожить данные. Используйте с осторожностью!",
+                "tip_progress"            : "Показывать подробный прогресс с скоростями передачи и ETA",
+                "tip_actions"             : "Предпросмотр — симуляция; Инициализация — первичный --resync; Синхронизация — реальный bisync; Остановить — отмена процесса.",
+                "tip_refresh"             : "Обновить список доступных remotes из rclone.",
+                "tip_list"                : "Показать содержимое текущего пути в удалённом хранилище.",
+                "tip_up"                  : "Подняться на один уровень выше в структуре каталогов.",
+                "tip_preview"             : "Показать что изменится без внесения изменений (dry-run).",
+                "tip_init"                : "Выполнить начальную синхронизацию (--resync).",
+                "tip_sync"                : "Выполнить двустороннюю синхронизацию.",
+                "tip_stop"                : "Остановить выполняющиеся операции.",
+                "quick_help"              : """Вверху: выбор удалённого и пути (Показать/Вверх).\nСередина: выберите локальную папку и добавьте пару.\nПары: ПКМ для действий.\nОпции: фильтры и производительность.\nФайл → Сохранить лог. Инструменты → Создать/Список remotes.""",
+                "btn_select"              : "Выбрать",
+                "tip_select"              : "Выбрать выделенный элемент: путь до папки или файла будет подставлен в поле Путь.",
+                "ctx_use_folder"          : "Добавить папку в Путь",
+                "ctx_include_file"        : "Добавить файл в Путь",
+                "ctx_add_folder"          : "Добавить папку в Путь",
+                "ctx_add_file"            : "Добавить файл в Путь",
+                "btn_reset"               : "Сброс",
+                "frame_progress"          : "Прогресс",
+                "status_idle"             : "Ожидание",
+                "status_running"          : "Выполнение",
+                "status_stopping"         : "Остановка",
+                "opt_progress"            : "Режим прогресса",
+                "col_remote"              : "Удалённый",
+                "col_remote_path"         : "Удалённый путь",
+                "col_local_path"          : "Локальный путь",
+                "col_status"              : "Статус",
+                "status_not_started"      : "Не начато",
+                "status_preview"          : "Предпросмотр",
+                "status_init"             : "Инициализация",
+                "status_first_sync"       : "Первая синхронизация",
+                "ctx_preview"             : "Предпросмотр (dry-run)",
+                "ctx_init"                : "Инициализация (resync)",
+                "ctx_sync"                : "Синхронизировать сейчас",
+                "ctx_create_timer"        : "Создать systemd таймер…",
+                "ctx_remove_timer"        : "Удалить systemd таймер…",
+                "ctx_remove"              : "Удалить",
+                }
+        }
 
 # ---------------------------- Utilities ----------------------------
 
@@ -310,11 +310,14 @@ def lsf_all(remote: str, path: str) -> Tuple[int, List[str], str]:
 
 def rclone_bisync(path1: str, path2: str, dry_run: bool = False, resync: bool = False,
                   extra_args: Optional[List[str]] = None,
-                  log_queue: Optional[queue.Queue] = None) -> None:
+                  log_queue: Optional[queue.Queue] = None
+                  ) -> None:
     """Run rclone bisync in background and stream logs to queue if provided."""
+
     def consumer(line: str) -> None:
         if log_queue is not None:
             log_queue.put(line)
+
     rclone_service.bisync(path1, path2, dry_run=dry_run, resync=resync, extra_args=extra_args, log_consumer=consumer)
 
 
@@ -324,7 +327,7 @@ class SyncPair:
     remote_path: str  # e.g. "Photos/2024"
     local_path: str
     preview_completed: bool = False  # Был ли выполнен безопасный предпросмотр
-    init_completed: bool = False     # Была ли выполнена начальная синхронизация
+    init_completed: bool = False  # Была ли выполнена начальная синхронизация
     first_sync_completed: bool = False  # Была ли выполнена первая бисинхронизация
 
     def src(self) -> str:
@@ -342,7 +345,7 @@ class SyncPair:
 
     def key(self) -> str:
         return f"{self.remote}|{self.remote_path}|{self.local_path}"
-    
+
     def status_summary(self) -> str:
         """Возвращает краткий статус операций для отображения в таблице"""
         status_parts = []
@@ -379,7 +382,8 @@ def _spawn_terminal(command: str) -> bool:
     # gnome-terminal
     for t in candidates:
         if "gnome-terminal" in t:
-            return start([t, "--", "bash", "-lc", f"{command}; echo; read -n1 -p 'Press any key to close…' _ "])  # noqa: E501
+            return start([t, "--", "bash", "-lc", f"{command}; echo; read -n1 -p 'Press any key to close…' _ "]
+                         )  # noqa: E501
     # xterm
     for t in candidates:
         if "xterm" in t:
@@ -425,16 +429,16 @@ def _show_config_path():
 
 def _show_quick_help():
     messagebox.showinfo(
-        "Quick Help",
-        """Краткая справка:
-- Вверху: выбор remote и путь; List — показать содержимое; Up — подняться на уровень выше.
-- Средняя секция: Local target — локальная папка синхронизации; Choose… — выбор; Create folder — создать папку.
-- Add pair from current path — добавляет пару текущего пути облака ↔ выбранная локальная папка.
-- Список пар (ПКМ): Preview (dry-run), Init (resync), Sync, Remove.
-- Опции: include/exclude и include-from/exclude-from (файлы шаблонов), bwlimit, transfers, checkers.
-- File → Save log… — сохранить лог; Tools → Create remote — открыть мастер и создать remote.
-""",
-    )
+            "Quick Help",
+            """Краткая справка:
+    - Вверху: выбор remote и путь; List — показать содержимое; Up — подняться на уровень выше.
+    - Средняя секция: Local target — локальная папка синхронизации; Choose… — выбор; Create folder — создать папку.
+    - Add pair from current path — добавляет пару текущего пути облака ↔ выбранная локальная папка.
+    - Список пар (ПКМ): Preview (dry-run), Init (resync), Sync, Remove.
+    - Опции: include/exclude и include-from/exclude-from (файлы шаблонов), bwlimit, transfers, checkers.
+    - File → Save log… — сохранить лог; Tools → Create remote — открыть мастер и создать remote.
+    """,
+            )
 
 
 class RcloneGUI(tk.Tk):
@@ -444,11 +448,12 @@ class RcloneGUI(tk.Tk):
         try:
             settings = config_manager.load_settings()
         except Exception:
-            settings = {}
+            settings = { }
         self.lang: str = settings.get("language", "ru") if settings.get("language", "ru") in ("ru", "en") else "ru"
 
         self.title(self._tr("title"))
-        self.geometry("1280x900")
+        # Используем базовую геометрию для инициализации, затем заменим на динамическую
+        self.geometry("1400x900")  # Базовый размер для инициализации
         try:
             style = ttk.Style(self)
             style.configure("TButton", padding=(6, 4))
@@ -456,7 +461,8 @@ class RcloneGUI(tk.Tk):
             style.configure("TLabelframe", padding=(UI_PADX, UI_PADY))
         except Exception:
             pass
-        self.minsize(1200, 820)
+        # Минимальный размер будет обновлён после расчёта оптимальной ширины
+        self.minsize(1200, 820)  # Базовый минимальный размер
 
         if not have_rclone():
             messagebox.showerror("rclone not found", "rclone is not installed or not in PATH.")
@@ -478,19 +484,62 @@ class RcloneGUI(tk.Tk):
 
         self.pairs: List[SyncPair] = []
         self._active_pair: Optional[int] = None  # Track currently active operation
-        
+
         self._build_menu()
         self._build_layout()
         self._apply_language()
-        
+
         # Initialize status to idle (after UI is built)
         self._update_status("idle")
-        
+
         # Load saved pairs (after UI is built)
         self._load_pairs_from_config()
-        
+
         # First-run setup (after UI is built)
         self._first_run_setup()
+
+        # Центрируем окно на экране после построения UI
+        # Используем событие Map для корректного центрирования
+        self.bind("<Map>", lambda e: self.center_window())
+
+        # Дополнительная проверка через небольшую задержку
+        self.after(100, self.center_window)
+
+    def center_window(self):
+        """Центрирует окно на экране"""
+        self.update_idletasks()
+
+        # Получаем размеры окна (используем заданную геометрию если окно ещё не отрисовано)
+        try:
+            width = self.winfo_width()
+            height = self.winfo_height()
+            if width <= 1 or height <= 1:  # Окно ещё не отрисовано
+                # Пытаемся вычислить оптимальную ширину, если UI уже построен
+                if hasattr(self, '_calculate_optimal_window_width'):
+                    try:
+                        width = self._calculate_optimal_window_width()
+                    except:
+                        width = 1400  # Fallback к базовому размеру
+                else:
+                    width = 1400  # Базовый размер
+                height = 900
+        except:
+            width, height = 1400, 900
+
+        # Вычисляем позицию для центрирования
+        x = (self.winfo_screenwidth() // 2) - (width // 2)
+        y = (self.winfo_screenheight() // 2) - (height // 2)
+
+        # Устанавливаем позицию окна
+        self.geometry(f"{width}x{height}+{x}+{y}")
+
+        # Обновляем минимальный размер окна на основе оптимальной ширины
+        if hasattr(self, '_calculate_optimal_window_width'):
+            try:
+                optimal_width = self._calculate_optimal_window_width()
+                self.minsize(optimal_width, 820)
+            except:
+                pass
 
     def _tr(self, key: str) -> str:
         return I18N.get(self.lang, I18N["ru"]).get(key, key)
@@ -502,7 +551,7 @@ class RcloneGUI(tk.Tk):
         try:
             s = config_manager.load_settings()
         except Exception:
-            s = {}
+            s = { }
         s["language"] = lang
         try:
             config_manager.save_settings(s)
@@ -604,22 +653,23 @@ class RcloneGUI(tk.Tk):
         self.scrollable_frame = ttk.Frame(self.main_canvas)
 
         self.scrollable_frame.bind(
-            "<Configure>",
-            lambda e: self.main_canvas.configure(scrollregion=self.main_canvas.bbox("all"))
-        )
+                "<Configure>",
+                lambda e: self.main_canvas.configure(scrollregion=self.main_canvas.bbox("all"))
+                )
 
         self.main_canvas.create_window((0, 0), window=self.scrollable_frame, anchor="nw")
         self.main_canvas.configure(yscrollcommand=self.scrollbar.set)
 
         # Pack scrollbar and canvas
-        self.scrollbar.pack(side="right", fill="y")
+        # Note: Canvas must be packed first, then scrollbar to avoid black space between them
         self.main_canvas.pack(side="left", fill="both", expand=True)
+        self.scrollbar.pack(side="right", fill="y")
 
         # Bind mouse wheel scrolling
         self.main_canvas.bind("<MouseWheel>", self._on_mousewheel)
         self.main_canvas.bind("<Button-4>", self._on_mousewheel)
         self.main_canvas.bind("<Button-5>", self._on_mousewheel)
-        
+
         # Bind window resize event (only for main window)
         self.bind("<Configure>", self._on_window_resize)
 
@@ -630,35 +680,57 @@ class RcloneGUI(tk.Tk):
         self.top_frame = ttk.LabelFrame(root, text=self._tr("frame_remote"))
         self.top_frame.pack(fill=tk.BOTH, expand=False, padx=UI_PADX, pady=UI_PADY)
 
+        # Настраиваем grid для лучшего масштабирования
+        self.top_frame.grid_columnconfigure(5, weight=1)  # Path entry column
+        self.top_frame.grid_columnconfigure(11, weight=1)  # Reset button column
+        self.top_frame.grid_rowconfigure(1, weight=1)  # Tree row
+
         self.lbl_remote = ttk.Label(self.top_frame, text=self._tr("label_remote"))
         self.lbl_remote.grid(row=0, column=0, sticky="w", padx=UI_PADX, pady=UI_PADY)
         self.remote_combo = ttk.Combobox(self.top_frame, textvariable=self.remote_var, state="readonly")
         self.remote_combo.grid(row=0, column=1, sticky="w", padx=UI_PADX, pady=UI_PADY)
         self.btn_refresh = ttk.Button(self.top_frame, text=self._tr("btn_refresh"), command=self._refresh_remotes)
         self.btn_refresh.grid(row=0, column=2, padx=UI_PADX, pady=UI_PADY)
-        ttk.Button(self.top_frame, text="?", width=2, command=lambda: self._show_tip("tip_refresh")).grid(row=0, column=3, padx=HELP_PADX, pady=UI_PADY)
+        ttk.Button(self.top_frame, text="?", width=2, command=lambda: self._show_tip("tip_refresh")).grid(row=0,
+                                                                                                          column=3,
+                                                                                                          padx=HELP_PADX,
+                                                                                                          pady=UI_PADY
+                                                                                                          )
 
         self.lbl_path = ttk.Label(self.top_frame, text=self._tr("label_path"))
         self.lbl_path.grid(row=0, column=4, sticky="e", padx=UI_PADX, pady=UI_PADY)
-        self.path_entry = ttk.Entry(self.top_frame, textvariable=self.path_var, width=40)
-        self.path_entry.grid(row=0, column=5, sticky="w", padx=UI_PADX, pady=UI_PADY)
+        self.path_entry = ttk.Entry(self.top_frame, textvariable=self.path_var, width=50
+                                    )  # Увеличиваем ширину с 40 до 50
+        self.path_entry.grid(row=0, column=5, sticky="ew", padx=UI_PADX, pady=UI_PADY)
         self.btn_list = ttk.Button(self.top_frame, text=self._tr("btn_list"), command=self._refresh_remote_list)
         self.btn_list.grid(row=0, column=6, padx=UI_PADX, pady=UI_PADY)
-        ttk.Button(self.top_frame, text="?", width=2, command=lambda: self._show_tip("tip_list")).grid(row=0, column=7, padx=HELP_PADX, pady=UI_PADY)
+        ttk.Button(self.top_frame, text="?", width=2, command=lambda: self._show_tip("tip_list")).grid(row=0, column=7,
+                                                                                                       padx=HELP_PADX,
+                                                                                                       pady=UI_PADY
+                                                                                                       )
         self.btn_up = ttk.Button(self.top_frame, text=self._tr("btn_up"), command=self._remote_up)
         self.btn_up.grid(row=0, column=8, padx=UI_PADX, pady=UI_PADY)
-        ttk.Button(self.top_frame, text="?", width=2, command=lambda: self._show_tip("tip_up")).grid(row=0, column=9, padx=HELP_PADX, pady=UI_PADY)
+        ttk.Button(self.top_frame, text="?", width=2, command=lambda: self._show_tip("tip_up")).grid(row=0, column=9,
+                                                                                                     padx=HELP_PADX,
+                                                                                                     pady=UI_PADY
+                                                                                                     )
         # New: Reset button (go root and list)
         self.btn_reset = ttk.Button(self.top_frame, text=self._tr("btn_reset"), command=self._reset_remote_path)
         self.btn_reset.grid(row=0, column=10, padx=UI_PADX, pady=UI_PADY)
-        ttk.Button(self.top_frame, text="?", width=2, command=lambda: self._show_tip("tip_select")).grid(row=0, column=11, padx=HELP_PADX, pady=UI_PADY)
+        ttk.Button(self.top_frame, text="?", width=2, command=lambda: self._show_tip("tip_select")).grid(row=0,
+                                                                                                         column=11,
+                                                                                                         padx=HELP_PADX,
+                                                                                                         pady=UI_PADY
+                                                                                                         )
 
         self.remote_tree = ttk.Treeview(self.top_frame, columns=("name", "type"), show="headings", height=8)
         self.remote_tree.heading("name", text="Name")
         self.remote_tree.heading("type", text="Type")
         self.remote_tree.grid(row=1, column=0, columnspan=12, sticky="nsew", padx=UI_PADX, pady=UI_PADY)
-        self.top_frame.grid_columnconfigure(5, weight=1)
-        self.top_frame.grid_rowconfigure(1, weight=1)
+
+        # Настраиваем колонки remote_tree для лучшего масштабирования
+        self.remote_tree.column("name", width=400, minwidth=300)
+        self.remote_tree.column("type", width=100, minwidth=80)
 
         self.remote_tree.bind("<Double-1>", self._remote_tree_open)
         self.remote_tree.bind("<Button-3>", self._remote_tree_context)
@@ -667,119 +739,208 @@ class RcloneGUI(tk.Tk):
         self.mid_frame = ttk.LabelFrame(root, text=self._tr("frame_pairs"))
         self.mid_frame.pack(fill=tk.X, expand=False, padx=UI_PADX, pady=UI_PADY)
 
+        # Настраиваем grid для лучшего масштабирования
+        self.mid_frame.grid_columnconfigure(1, weight=1)  # Local entry column
+
         self.lbl_local = ttk.Label(self.mid_frame, text=self._tr("label_local"))
         self.lbl_local.grid(row=0, column=0, sticky="w", padx=UI_PADX, pady=UI_PADY)
-        self.local_entry = ttk.Entry(self.mid_frame, textvariable=self.local_target_var, width=50)
-        self.local_entry.grid(row=0, column=1, sticky="w", padx=UI_PADX, pady=UI_PADY)
+        self.local_entry = ttk.Entry(self.mid_frame, textvariable=self.local_target_var, width=60
+                                     )  # Увеличиваем ширину с 50 до 60
+        self.local_entry.grid(row=0, column=1, sticky="ew", padx=UI_PADX, pady=UI_PADY)
         self.btn_choose = ttk.Button(self.mid_frame, text=self._tr("btn_choose"), command=self._choose_local)
         self.btn_choose.grid(row=0, column=2, padx=UI_PADX, pady=UI_PADY)
-        ttk.Button(self.mid_frame, text="?", width=2, command=lambda: self._show_tip("tip_choose")).grid(row=0, column=3, padx=HELP_PADX, pady=UI_PADY)
-        self.btn_create_folder = ttk.Button(self.mid_frame, text=self._tr("btn_create_folder"), command=self._create_local_folder)
+        ttk.Button(self.mid_frame, text="?", width=2, command=lambda: self._show_tip("tip_choose")).grid(row=0,
+                                                                                                         column=3,
+                                                                                                         padx=HELP_PADX,
+                                                                                                         pady=UI_PADY
+                                                                                                         )
+        self.btn_create_folder = ttk.Button(self.mid_frame, text=self._tr("btn_create_folder"),
+                                            command=self._create_local_folder
+                                            )
         self.btn_create_folder.grid(row=0, column=4, padx=UI_PADX, pady=UI_PADY)
-        ttk.Button(self.mid_frame, text="?", width=2, command=lambda: self._show_tip("tip_create_folder")).grid(row=0, column=5, padx=HELP_PADX, pady=UI_PADY)
+        ttk.Button(self.mid_frame, text="?", width=2, command=lambda: self._show_tip("tip_create_folder")).grid(row=0,
+                                                                                                                column=5,
+                                                                                                                padx=HELP_PADX,
+                                                                                                                pady=UI_PADY
+                                                                                                                )
         self.btn_add_pair = ttk.Button(self.mid_frame, text=self._tr("btn_add_pair"), command=self._add_pair_from_path)
         self.btn_add_pair.grid(row=0, column=6, padx=UI_PADX, pady=UI_PADY)
-        ttk.Button(self.mid_frame, text="?", width=2, command=lambda: self._show_tip("tip_add_pair")).grid(row=0, column=7, padx=HELP_PADX, pady=UI_PADY)
-        ttk.Button(self.mid_frame, text="?", width=2, command=lambda: self._show_tip("tip_local")).grid(row=0, column=8, padx=HELP_PADX, pady=UI_PADY)
+        ttk.Button(self.mid_frame, text="?", width=2, command=lambda: self._show_tip("tip_add_pair")).grid(row=0,
+                                                                                                           column=7,
+                                                                                                           padx=HELP_PADX,
+                                                                                                           pady=UI_PADY
+                                                                                                           )
+        ttk.Button(self.mid_frame, text="?", width=2, command=lambda: self._show_tip("tip_local")).grid(row=0, column=8,
+                                                                                                        padx=HELP_PADX,
+                                                                                                        pady=UI_PADY
+                                                                                                        )
 
         # Pairs list
         self.pairs_frame = ttk.LabelFrame(root, text=self._tr("frame_selected"))
         self.pairs_frame.pack(fill=tk.BOTH, expand=True, padx=UI_PADX, pady=UI_PADY)
 
         # Заменяем Listbox на Treeview для отображения статуса
-        self.pairs_tree = ttk.Treeview(self.pairs_frame, columns=("remote", "path", "local", "status"), show="headings", height=8)
+        self.pairs_tree = ttk.Treeview(self.pairs_frame, columns=("remote", "path", "local", "status"), show="headings",
+                                       height=8
+                                       )
         self.pairs_tree.heading("remote", text=self._tr("col_remote"))
         self.pairs_tree.heading("path", text=self._tr("col_remote_path"))
         self.pairs_tree.heading("local", text=self._tr("col_local_path"))
         self.pairs_tree.heading("status", text=self._tr("col_status"))
-        
-        # Настраиваем ширину колонок
-        self.pairs_tree.column("remote", width=100)
-        self.pairs_tree.column("path", width=200)
-        self.pairs_tree.column("local", width=300)
-        self.pairs_tree.column("status", width=150)
-        
+
+        # Настраиваем ширину колонок с правильным масштабированием
+        self.pairs_tree.column("remote", width=120, minwidth=100)
+        self.pairs_tree.column("path", width=250, minwidth=200)
+        self.pairs_tree.column("local", width=400, minwidth=300)
+        self.pairs_tree.column("status", width=180, minwidth=150)
+
+        # Включаем автоматическое масштабирование колонок
+        self.pairs_frame.grid_columnconfigure(0, weight=1)
+        self.pairs_frame.grid_rowconfigure(0, weight=1)
+
         self.pairs_tree.pack(fill=tk.BOTH, expand=True, padx=UI_PADX, pady=UI_PADY)
         self.pairs_tree.bind("<Button-3>", self._pairs_context_menu)
-        ttk.Button(self.pairs_frame, text="?", width=2, command=lambda: self._show_tip("tip_pairs")).pack(anchor="ne", padx=UI_PADX)
+        ttk.Button(self.pairs_frame, text="?", width=2, command=lambda: self._show_tip("tip_pairs")).pack(anchor="ne",
+                                                                                                          padx=UI_PADX
+                                                                                                          )
 
         # Bottom: options + actions
         self.opts_frame = ttk.LabelFrame(root, text=self._tr("frame_opts"))
         self.opts_frame.pack(fill=tk.X, expand=False, padx=UI_PADX, pady=UI_PADY)
 
+        # Настраиваем grid для лучшего масштабирования
+        self.opts_frame.grid_columnconfigure(1, weight=1)  # Include entry column
+        self.opts_frame.grid_columnconfigure(4, weight=1)  # Exclude entry column
+        self.opts_frame.grid_columnconfigure(7, weight=1)  # Include-from entry column
+        self.opts_frame.grid_columnconfigure(10, weight=1)  # Exclude-from entry column
+
         self.lbl_include = ttk.Label(self.opts_frame, text=self._tr("opt_include"))
         self.lbl_include.grid(row=0, column=0, sticky="e", padx=UI_PADX, pady=UI_PADY)
-        ttk.Entry(self.opts_frame, textvariable=self.include_var, width=36).grid(row=0, column=1, sticky="w", padx=UI_PADX, pady=UI_PADY)
-        ttk.Button(self.opts_frame, text="?", width=2, command=lambda: self._show_tip("tip_include")).grid(row=0, column=2, padx=HELP_PADX, pady=UI_PADY)
+        ttk.Entry(self.opts_frame, textvariable=self.include_var, width=40).grid(row=0, column=1, sticky="ew",
+                                                                                 padx=UI_PADX, pady=UI_PADY
+                                                                                 )  # Увеличиваем ширину с 36 до 40
+        ttk.Button(self.opts_frame, text="?", width=2, command=lambda: self._show_tip("tip_include")).grid(row=0,
+                                                                                                           column=2,
+                                                                                                           padx=HELP_PADX,
+                                                                                                           pady=UI_PADY
+                                                                                                           )
 
         self.lbl_exclude = ttk.Label(self.opts_frame, text=self._tr("opt_exclude"))
         self.lbl_exclude.grid(row=0, column=3, sticky="e", padx=UI_PADX, pady=UI_PADY)
-        ttk.Entry(self.opts_frame, textvariable=self.exclude_var, width=36).grid(row=0, column=4, sticky="w", padx=UI_PADX, pady=UI_PADY)
-        ttk.Button(self.opts_frame, text="?", width=2, command=lambda: self._show_tip("tip_exclude")).grid(row=0, column=5, padx=HELP_PADX, pady=UI_PADY)
+        ttk.Entry(self.opts_frame, textvariable=self.exclude_var, width=40).grid(row=0, column=4, sticky="ew",
+                                                                                 padx=UI_PADX, pady=UI_PADY
+                                                                                 )  # Увеличиваем ширину с 36 до 40
+        ttk.Button(self.opts_frame, text="?", width=2, command=lambda: self._show_tip("tip_exclude")).grid(row=0,
+                                                                                                           column=5,
+                                                                                                           padx=HELP_PADX,
+                                                                                                           pady=UI_PADY
+                                                                                                           )
 
         self.lbl_include_from = ttk.Label(self.opts_frame, text=self._tr("opt_include_from"))
         self.lbl_include_from.grid(row=1, column=0, sticky="e", padx=UI_PADX, pady=UI_PADY)
-        ttk.Entry(self.opts_frame, textvariable=self.include_from_var, width=36).grid(row=1, column=1, sticky="w", padx=UI_PADX, pady=UI_PADY)
-        ttk.Button(self.opts_frame, text="?", width=2, command=lambda: self._show_tip("tip_include_from")).grid(row=1, column=2, padx=HELP_PADX, pady=UI_PADY)
+        ttk.Entry(self.opts_frame, textvariable=self.include_from_var, width=40).grid(row=1, column=1, sticky="ew",
+                                                                                      padx=UI_PADX, pady=UI_PADY
+                                                                                      )  # Увеличиваем ширину с 36 до 40
+        ttk.Button(self.opts_frame, text="?", width=2, command=lambda: self._show_tip("tip_include_from")).grid(row=1,
+                                                                                                                column=2,
+                                                                                                                padx=HELP_PADX,
+                                                                                                                pady=UI_PADY
+                                                                                                                )
 
         self.lbl_exclude_from = ttk.Label(self.opts_frame, text=self._tr("opt_exclude_from"))
         self.lbl_exclude_from.grid(row=1, column=3, sticky="e", padx=UI_PADX, pady=UI_PADY)
-        ttk.Entry(self.opts_frame, textvariable=self.exclude_from_var, width=36).grid(row=1, column=4, sticky="w", padx=UI_PADX, pady=UI_PADY)
-        ttk.Button(self.opts_frame, text="?", width=2, command=lambda: self._show_tip("tip_exclude_from")).grid(row=1, column=5, padx=HELP_PADX, pady=UI_PADY)
+        ttk.Entry(self.opts_frame, textvariable=self.exclude_from_var, width=40).grid(row=1, column=4, sticky="ew",
+                                                                                      padx=UI_PADX, pady=UI_PADY
+                                                                                      )  # Увеличиваем ширину с 36 до 40
+        ttk.Button(self.opts_frame, text="?", width=2, command=lambda: self._show_tip("tip_exclude_from")).grid(row=1,
+                                                                                                                column=5,
+                                                                                                                padx=HELP_PADX,
+                                                                                                                pady=UI_PADY
+                                                                                                                )
 
         self.lbl_bwlimit = ttk.Label(self.opts_frame, text=self._tr("opt_bwlimit"))
         self.lbl_bwlimit.grid(row=2, column=0, sticky="e", padx=UI_PADX, pady=UI_PADY)
-        ttk.Entry(self.opts_frame, textvariable=self.bwlimit_var, width=20).grid(row=2, column=1, sticky="w", padx=UI_PADX, pady=UI_PADY)
-        ttk.Button(self.opts_frame, text="?", width=2, command=lambda: self._show_tip("tip_bwlimit")).grid(row=2, column=2, padx=HELP_PADX, pady=UI_PADY)
+        ttk.Entry(self.opts_frame, textvariable=self.bwlimit_var, width=25).grid(row=2, column=1, sticky="w",
+                                                                                 padx=UI_PADX, pady=UI_PADY
+                                                                                 )  # Увеличиваем ширину с 20 до 25
+        ttk.Button(self.opts_frame, text="?", width=2, command=lambda: self._show_tip("tip_bwlimit")).grid(row=2,
+                                                                                                           column=2,
+                                                                                                           padx=HELP_PADX,
+                                                                                                           pady=UI_PADY
+                                                                                                           )
 
         self.lbl_transfers = ttk.Label(self.opts_frame, text=self._tr("opt_transfers"))
         self.lbl_transfers.grid(row=2, column=3, sticky="e", padx=UI_PADX, pady=UI_PADY)
-        ttk.Entry(self.opts_frame, textvariable=self.transfers_var, width=8).grid(row=2, column=4, sticky="w", padx=UI_PADX, pady=UI_PADY)
-        ttk.Button(self.opts_frame, text="?", width=2, command=lambda: self._show_tip("tip_transfers")).grid(row=2, column=5, padx=HELP_PADX, pady=UI_PADY)
+        ttk.Entry(self.opts_frame, textvariable=self.transfers_var, width=10).grid(row=2, column=4, sticky="w",
+                                                                                   padx=UI_PADX, pady=UI_PADY
+                                                                                   )  # Увеличиваем ширину с 8 до 10
+        ttk.Button(self.opts_frame, text="?", width=2, command=lambda: self._show_tip("tip_transfers")).grid(row=2,
+                                                                                                             column=5,
+                                                                                                             padx=HELP_PADX,
+                                                                                                             pady=UI_PADY
+                                                                                                             )
 
         self.lbl_checkers = ttk.Label(self.opts_frame, text=self._tr("opt_checkers"))
         self.lbl_checkers.grid(row=2, column=6, sticky="e", padx=UI_PADX, pady=UI_PADY)
-        ttk.Entry(self.opts_frame, textvariable=self.checkers_var, width=8).grid(row=2, column=7, sticky="w", padx=UI_PADX, pady=UI_PADY)
+        ttk.Entry(self.opts_frame, textvariable=self.checkers_var, width=10).grid(row=2, column=7, sticky="w",
+                                                                                  padx=UI_PADX, pady=UI_PADY
+                                                                                  )  # Увеличиваем ширину с 8 до 10
 
         # Progress mode option
         self.progress_var = tk.BooleanVar(value=False)
         self.chk_progress = ttk.Checkbutton(self.opts_frame, text=self._tr("opt_progress"), variable=self.progress_var)
         self.chk_progress.grid(row=3, column=0, columnspan=2, sticky="w", padx=UI_PADX, pady=UI_PADY)
-        ttk.Button(self.opts_frame, text="?", width=2, command=lambda: self._show_tip("tip_progress")).grid(row=3, column=2, padx=HELP_PADX, pady=UI_PADY)
+        ttk.Button(self.opts_frame, text="?", width=2, command=lambda: self._show_tip("tip_progress")).grid(row=3,
+                                                                                                            column=2,
+                                                                                                            padx=HELP_PADX,
+                                                                                                            pady=UI_PADY
+                                                                                                            )
 
         # Force option
         self.chk_force = ttk.Checkbutton(self.opts_frame, text=self._tr("opt_force"), variable=self.force_var)
         self.chk_force.grid(row=3, column=3, columnspan=2, sticky="w", padx=UI_PADX, pady=UI_PADY)
-        ttk.Button(self.opts_frame, text="?", width=2, command=lambda: self._show_tip("tip_force")).grid(row=3, column=5, padx=HELP_PADX, pady=UI_PADY)
+        ttk.Button(self.opts_frame, text="?", width=2, command=lambda: self._show_tip("tip_force")).grid(row=3,
+                                                                                                         column=5,
+                                                                                                         padx=HELP_PADX,
+                                                                                                         pady=UI_PADY
+                                                                                                         )
 
         actions = ttk.Frame(root)
         actions.pack(fill=tk.X, padx=UI_PADX, pady=UI_PADY)
 
         self.btn_preview_all = ttk.Button(actions, text=self._tr("act_preview_all"), command=self._preview_all)
         self.btn_preview_all.pack(side=tk.LEFT, padx=UI_PADX)
-        ttk.Button(actions, text="?", width=2, command=lambda: self._show_tip("tip_preview")).pack(side=tk.LEFT, padx=HELP_PADX)
+        ttk.Button(actions, text="?", width=2, command=lambda: self._show_tip("tip_preview")).pack(side=tk.LEFT,
+                                                                                                   padx=HELP_PADX
+                                                                                                   )
         self.btn_init_all = ttk.Button(actions, text=self._tr("act_init_all"), command=self._init_all)
         self.btn_init_all.pack(side=tk.LEFT, padx=UI_PADX)
-        ttk.Button(actions, text="?", width=2, command=lambda: self._show_tip("tip_init")).pack(side=tk.LEFT, padx=HELP_PADX)
+        ttk.Button(actions, text="?", width=2, command=lambda: self._show_tip("tip_init")).pack(side=tk.LEFT,
+                                                                                                padx=HELP_PADX
+                                                                                                )
         self.btn_sync_all = ttk.Button(actions, text=self._tr("act_sync_all"), command=self._sync_all)
         self.btn_sync_all.pack(side=tk.LEFT, padx=UI_PADX)
-        ttk.Button(actions, text="?", width=2, command=lambda: self._show_tip("tip_sync")).pack(side=tk.LEFT, padx=HELP_PADX)
+        ttk.Button(actions, text="?", width=2, command=lambda: self._show_tip("tip_sync")).pack(side=tk.LEFT,
+                                                                                                padx=HELP_PADX
+                                                                                                )
         self.btn_stop = ttk.Button(actions, text=self._tr("act_stop"), command=self._stop_active)
         self.btn_stop.pack(side=tk.LEFT, padx=UI_PADX)
-        ttk.Button(actions, text="?", width=2, command=lambda: self._show_tip("tip_stop")).pack(side=tk.LEFT, padx=HELP_PADX)
+        ttk.Button(actions, text="?", width=2, command=lambda: self._show_tip("tip_stop")).pack(side=tk.LEFT,
+                                                                                                padx=HELP_PADX
+                                                                                                )
 
         # Progress and status frame
         self.progress_frame = ttk.LabelFrame(root, text=self._tr("frame_progress"))
         self.progress_frame.pack(fill=tk.X, expand=False, padx=UI_PADX, pady=UI_PADX)
-        
+
         # Status label
         self.status_label = ttk.Label(self.progress_frame, text=self._tr("status_idle"))
         self.status_label.pack(side=tk.LEFT, padx=UI_PADX, pady=UI_PADX)
-        
+
         # Progress bar
         self.progress_bar = ttk.Progressbar(self.progress_frame, mode='determinate', value=0)
         self.progress_bar.pack(side=tk.RIGHT, fill=tk.X, expand=True, padx=UI_PADX, pady=UI_PADX)
-        
+
         # Active operations list
         self.active_ops_label = ttk.Label(self.progress_frame, text="")
         self.active_ops_label.pack(side=tk.LEFT, padx=UI_PADX, pady=UI_PADX)
@@ -791,6 +952,9 @@ class RcloneGUI(tk.Tk):
         self.output = tk.Text(self.out_frame, height=9)
         self.output.pack(fill=tk.BOTH, expand=True, padx=UI_PADX, pady=UI_PADY)
 
+        # Планируем обновление размера окна после завершения построения layout'а
+        self._update_window_size_after_layout()
+
     def _on_mousewheel(self, event):
         """Handle mouse wheel scrolling for the main canvas"""
         if event.num == 4:  # Linux scroll up
@@ -801,11 +965,298 @@ class RcloneGUI(tk.Tk):
             self.main_canvas.yview_scroll(int(-1 * (event.delta / 120)), "units")
 
     def _on_window_resize(self, event):
-        """Handle window resize events to update scroll region"""
-        # Only handle main window resize events (not child widget events)
-        if event.widget == self:
-            self.main_canvas.update_idletasks()
-            self.main_canvas.configure(scrollregion=self.main_canvas.bbox("all"))
+        """Handle window resize events for better UI scaling"""
+        # Обновляем размеры колонок в Treeview при изменении размера окна
+        if hasattr(self, 'pairs_tree'):
+            # Получаем текущую ширину окна
+            window_width = self.winfo_width()
+
+            # Вычисляем пропорциональные размеры колонок
+            total_width = window_width - 100  # Учитываем отступы и скроллбар
+
+            # Распределяем ширину пропорционально
+            remote_width = int(total_width * 0.15)  # 15% для remote
+            path_width = int(total_width * 0.25)  # 25% для path
+            local_width = int(total_width * 0.45)  # 45% для local
+            status_width = int(total_width * 0.15)  # 15% для status
+
+            # Устанавливаем минимальные размеры
+            remote_width = max(remote_width, 100)
+            path_width = max(path_width, 200)
+            local_width = max(local_width, 300)
+            status_width = max(status_width, 150)
+
+            # Обновляем размеры колонок
+            self.pairs_tree.column("remote", width=remote_width)
+            self.pairs_tree.column("path", width=path_width)
+            self.pairs_tree.column("local", width=local_width)
+            self.pairs_tree.column("status", width=status_width)
+
+        if hasattr(self, 'remote_tree'):
+            # Обновляем размеры колонок в remote_tree
+            window_width = self.winfo_width()
+            total_width = window_width - 100
+
+            name_width = int(total_width * 0.8)  # 80% для name
+            type_width = int(total_width * 0.2)  # 20% для type
+
+            name_width = max(name_width, 300)
+            type_width = max(type_width, 80)
+
+            self.remote_tree.column("name", width=name_width)
+            self.remote_tree.column("type", width=type_width)
+
+        # Дополнительно: проверяем, не нужно ли пересчитать оптимальную ширину окна
+        # Это может понадобиться при значительных изменениях размера
+        if hasattr(self, '_calculate_optimal_window_width'):
+            current_width = self.winfo_width()
+            optimal_width = self._calculate_optimal_window_width()
+
+            # Если текущая ширина значительно отличается от оптимальной, предлагаем обновить
+            if abs(current_width - optimal_width) > 100:  # Разница больше 100px
+                print(f"Рекомендуется обновить размер окна: текущий {current_width}, оптимальный {optimal_width}")
+
+    def _measure_ui_elements(self):
+        """Измеряет реальные размеры всех UI элементов для расчёта оптимальной ширины окна"""
+        measurements = { }
+
+        try:
+            # Дожидаемся полной отрисовки UI
+            self.update_idletasks()
+
+            # 1. Измеряем размеры основных секций
+            if hasattr(self, 'top_frame'):
+                measurements['top_frame'] = {
+                        'width' : self.top_frame.winfo_reqwidth(),
+                        'height': self.top_frame.winfo_reqheight()
+                        }
+
+            if hasattr(self, 'mid_frame'):
+                measurements['mid_frame'] = {
+                        'width' : self.mid_frame.winfo_reqwidth(),
+                        'height': self.mid_frame.winfo_reqheight()
+                        }
+
+            if hasattr(self, 'pairs_frame'):
+                measurements['pairs_frame'] = {
+                        'width' : self.pairs_frame.winfo_reqwidth(),
+                        'height': self.pairs_frame.winfo_reqheight()
+                        }
+
+            if hasattr(self, 'opts_frame'):
+                measurements['opts_frame'] = {
+                        'width' : self.opts_frame.winfo_reqwidth(),
+                        'height': self.opts_frame.winfo_reqheight()
+                        }
+
+            if hasattr(self, 'actions'):
+                measurements['actions'] = {
+                        'width' : self.actions.winfo_reqwidth(),
+                        'height': self.actions.winfo_reqheight()
+                        }
+
+            if hasattr(self, 'progress_frame'):
+                measurements['progress_frame'] = {
+                        'width' : self.progress_frame.winfo_reqwidth(),
+                        'height': self.progress_frame.winfo_reqheight()
+                        }
+
+            if hasattr(self, 'out_frame'):
+                measurements['out_frame'] = {
+                        'width' : self.out_frame.winfo_reqwidth(),
+                        'height': self.out_frame.winfo_reqheight()
+                        }
+
+            # 2. Измеряем размеры Treeview колонок
+            if hasattr(self, 'remote_tree'):
+                remote_tree_width = 0
+                for col in ("name", "type"):
+                    col_width = self.remote_tree.column(col, "width")
+                    remote_tree_width += col_width
+                measurements['remote_tree'] = {
+                        'total_width': remote_tree_width,
+                        'columns'    : {
+                                'name': self.remote_tree.column("name", "width"),
+                                'type': self.remote_tree.column("type", "width")
+                                }
+                        }
+
+            if hasattr(self, 'pairs_tree'):
+                pairs_tree_width = 0
+                for col in ("remote", "path", "local", "status"):
+                    col_width = self.pairs_tree.column(col, "width")
+                    pairs_tree_width += col_width
+                measurements['pairs_tree'] = {
+                        'total_width': pairs_tree_width,
+                        'columns'    : {
+                                'remote': self.pairs_tree.column("remote", "width"),
+                                'path'  : self.pairs_tree.column("path", "width"),
+                                'local' : self.pairs_tree.column("local", "width"),
+                                'status': self.pairs_tree.column("status", "width")
+                                }
+                        }
+
+            # 3. Измеряем размеры Entry полей
+            if hasattr(self, 'path_entry'):
+                measurements['path_entry'] = {
+                        'width' : self.path_entry.winfo_reqwidth(),
+                        'height': self.path_entry.winfo_reqheight()
+                        }
+
+            if hasattr(self, 'local_entry'):
+                measurements['local_entry'] = {
+                        'width' : self.local_entry.winfo_reqwidth(),
+                        'height': self.local_entry.winfo_reqheight()
+                        }
+
+            # 4. Измеряем размеры кнопок (примерные)
+            button_widths = []
+            button_widgets = []
+
+            # Безопасно добавляем существующие кнопки
+            if hasattr(self, 'btn_refresh'):
+                button_widgets.append(self.btn_refresh)
+            if hasattr(self, 'btn_list'):
+                button_widgets.append(self.btn_list)
+            if hasattr(self, 'btn_up'):
+                button_widgets.append(self.btn_up)
+            if hasattr(self, 'btn_reset'):
+                button_widgets.append(self.btn_reset)
+            if hasattr(self, 'btn_choose'):
+                button_widgets.append(self.btn_choose)
+            if hasattr(self, 'btn_create_folder'):
+                button_widgets.append(self.btn_create_folder)
+            if hasattr(self, 'btn_add_pair'):
+                button_widgets.append(self.btn_add_pair)
+
+            # Измеряем размеры существующих кнопок
+            for widget in button_widgets:
+                try:
+                    if hasattr(widget, 'winfo_reqwidth'):
+                        button_widths.append(widget.winfo_reqwidth())
+                except:
+                    pass
+
+            if button_widths:
+                measurements['buttons'] = {
+                        'avg_width'  : sum(button_widths) / len(button_widths),
+                        'total_count': len(button_widths)
+                        }
+
+        except Exception as e:
+            print(f"Ошибка при измерении UI элементов: {e}")
+            # Возвращаем базовые размеры в случае ошибки
+            measurements = self._get_fallback_measurements()
+
+        return measurements
+
+    def _get_fallback_measurements(self):
+        """Возвращает базовые размеры UI элементов в случае ошибки измерения"""
+        return {
+                'top_frame'     : { 'width': 1350, 'height': 200 },
+                'mid_frame'     : { 'width': 1350, 'height': 100 },
+                'pairs_frame'   : { 'width': 1350, 'height': 300 },
+                'opts_frame'    : { 'width': 1350, 'height': 150 },
+                'actions'       : { 'width': 1350, 'height': 50 },
+                'progress_frame': { 'width': 1350, 'height': 50 },
+                'out_frame'     : { 'width': 1350, 'height': 200 },
+                'remote_tree'   : {
+                        'total_width': 500,
+                        'columns'    : { 'name': 400, 'type': 100 }
+                        },
+                'pairs_tree'    : {
+                        'total_width': 950,
+                        'columns'    : { 'remote': 120, 'path': 250, 'local': 400, 'status': 180 }
+                        },
+                'path_entry'    : { 'width': 400, 'height': 25 },
+                'local_entry'   : { 'width': 600, 'height': 25 },
+                'buttons'       : { 'avg_width': 100, 'total_count': 7 }
+                }
+
+    def _calculate_optimal_window_width(self):
+        """Вычисляет оптимальную ширину окна на основе реальных размеров UI элементов"""
+        try:
+            # 1. Базовые отступы окна
+            base_padding = 20  # Отступы от краёв экрана
+
+            # 2. Получаем измерения UI элементов
+            measurements = self._measure_ui_elements()
+
+            # 3. Вычисляем максимальную ширину контента
+            content_widths = []
+
+            # Добавляем ширину основных секций
+            for frame_name in ['top_frame', 'mid_frame', 'pairs_frame', 'opts_frame', 'actions', 'progress_frame',
+                               'out_frame']:
+                if frame_name in measurements:
+                    content_widths.append(measurements[frame_name]['width'])
+
+            # Добавляем ширину Treeview (если больше секций)
+            if 'remote_tree' in measurements:
+                content_widths.append(measurements['remote_tree']['total_width'])
+
+            if 'pairs_tree' in measurements:
+                content_widths.append(measurements['pairs_tree']['total_width'])
+
+            # 4. Учитываем отступы между элементами
+            ui_padding = UI_PADX * 2  # Отступы слева и справа для каждой секции
+
+            # 5. Вертикальный скроллбар
+            scrollbar_width = 20  # Стандартная ширина скроллбара
+
+            # 6. Вычисление максимальной ширины контента
+            if content_widths:
+                max_content_width = max(content_widths)
+            else:
+                max_content_width = 1200  # Базовое значение
+
+            # 7. Итоговая ширина с запасом
+            optimal_width = max_content_width + scrollbar_width + base_padding + ui_padding
+
+            # 8. Ограничения
+            min_width = 1200  # Минимальная ширина
+            max_width = 1920  # Максимальная ширина (Full HD)
+
+            final_width = max(min_width, min(optimal_width, max_width))
+
+            print(f"Расчёт оптимальной ширины окна:")
+            print(f"  Максимальная ширина контента: {max_content_width}")
+            print(f"  Отступы: {base_padding + ui_padding}")
+            print(f"  Скроллбар: {scrollbar_width}")
+            print(f"  Итоговая ширина: {final_width}")
+
+            return final_width
+
+        except Exception as e:
+            print(f"Ошибка при расчёте оптимальной ширины: {e}")
+            return 1400  # Возвращаем текущее значение в случае ошибки
+
+    def _apply_dynamic_geometry(self):
+        """Применяет динамически рассчитанную геометрию окна"""
+        try:
+            # Вычисляем оптимальную ширину
+            optimal_width = self._calculate_optimal_window_width()
+            current_height = self.winfo_height()
+
+            # Применяем новую геометрию
+            new_geometry = f"{optimal_width}x{current_height}"
+            self.geometry(new_geometry)
+
+            print(f"Применена динамическая геометрия: {new_geometry}")
+
+            # Центрируем окно после изменения размера
+            self.after(100, self.center_window)
+
+        except Exception as e:
+            print(f"Ошибка при применении динамической геометрии: {e}")
+
+    def _update_window_size_after_layout(self):
+        """Обновляет размер окна после завершения построения layout'а"""
+        try:
+            # Даём время на полную отрисовку UI
+            self.after(200, self._apply_dynamic_geometry)
+        except Exception as e:
+            print(f"Ошибка при планировании обновления размера окна: {e}")
 
     def _show_tip(self, key: str):
         messagebox.showinfo(self._tr("tip_title"), self._tr(key))
@@ -835,10 +1286,10 @@ class RcloneGUI(tk.Tk):
         code, items, err = lsf_all(remote, path)
         if code != 0:
             messagebox.showinfo(
-                "rclone: listing unavailable",
-                "Не удалось получить список из облака. Проверьте rclone.conf и наличие remote.\n\n"
-                "Откройте Help → Quick Help или Tools → Create remote, либо запустите rclone config.",
-            )
+                    "rclone: listing unavailable",
+                    "Не удалось получить список из облака. Проверьте rclone.conf и наличие remote.\n\n"
+                    "Откройте Help → Quick Help или Tools → Create remote, либо запустите rclone config.",
+                    )
             return
         for ent in items:
             name = ent.rstrip("/")
@@ -943,13 +1394,13 @@ class RcloneGUI(tk.Tk):
         if not lpath:
             messagebox.showwarning("Local path required", "Choose a local target folder first.")
             return
-        
+
         # Проверяем уникальность пары
         new_pair = SyncPair(remote=remote, remote_path=rpath, local_path=lpath)
         if any(p.key() == new_pair.key() for p in self.pairs):
             messagebox.showwarning("Duplicate pair", f"Pair {new_pair.label()} already exists.")
             return
-        
+
         # Ensure folder exists
         if not os.path.exists(os.path.expanduser(lpath)):
             if messagebox.askyesno("Create folder?", f"Папка {lpath} не существует. Создать?"):
@@ -960,14 +1411,14 @@ class RcloneGUI(tk.Tk):
                     return
             else:
                 return
-        
+
         # Добавляем пару и обновляем интерфейс
         self.pairs.append(new_pair)
         self._update_pairs_display()
-        
+
         # Сохраняем конфигурацию с автоматической дедупликацией
         self._save_pairs_to_config()
-        
+
         # Логируем успешное добавление
         self._append_output(f"[info] Added sync pair: {new_pair.label()}\n")
 
@@ -976,18 +1427,19 @@ class RcloneGUI(tk.Tk):
         # Очищаем существующие записи
         for item in self.pairs_tree.get_children():
             self.pairs_tree.delete(item)
-        
+
         # Добавляем пары с детальным статусом
         for i, pair in enumerate(self.pairs):
             remote_path = pair.remote_path or "/"
             status = self._get_pair_status_display(pair)
             self.pairs_tree.insert("", "end", iid=str(i), values=(
-                pair.remote,
-                remote_path,
-                pair.local_path,
-                status
-            ))
-    
+                    pair.remote,
+                    remote_path,
+                    pair.local_path,
+                    status
+                    )
+                                   )
+
     def _get_pair_status_display(self, pair: SyncPair) -> str:
         """Возвращает локализованный статус пары для отображения"""
         status_parts = []
@@ -997,7 +1449,7 @@ class RcloneGUI(tk.Tk):
             status_parts.append(f"✓ {self._tr('status_init')}")
         if pair.first_sync_completed:
             status_parts.append(f"✓ {self._tr('status_first_sync')}")
-        
+
         return ", ".join(status_parts) if status_parts else self._tr("status_not_started")
 
     def _pairs_context_menu(self, event):
@@ -1005,7 +1457,7 @@ class RcloneGUI(tk.Tk):
         selection = self.pairs_tree.selection()
         if not selection:
             return
-        
+
         # Получаем индекс выбранной пары
         idx = int(selection[0])
         if idx < 0 or idx >= len(self.pairs):
@@ -1025,19 +1477,19 @@ class RcloneGUI(tk.Tk):
     def _remove_pair(self, idx: int):
         if idx < 0 or idx >= len(self.pairs):
             return
-        
+
         # Получаем информацию об удаляемой паре для логирования
         removed_pair = self.pairs[idx]
-        
+
         # Удаляем пару
         del self.pairs[idx]
-        
+
         # Обновляем интерфейс
         self._update_pairs_display()
-        
+
         # Сохраняем конфигурацию
         self._save_pairs_to_config()
-        
+
         # Логируем удаление
         self._append_output(f"[info] Removed sync pair: {removed_pair.label()}\n")
 
@@ -1077,16 +1529,16 @@ class RcloneGUI(tk.Tk):
             return
         pair = self.pairs[idx]
         self._append_output(f"\n[preview] {pair.label()}\n")
-        
+
         extra = self._collect_extra_args()
         self._active_pair = idx
         self._update_status("running", [pair.label()])
-        
+
         # Adjust paths for files if needed (rclone bisync requires directories)
         adjusted_src, adjusted_extra, is_file = self._adjust_for_file_if_needed(pair.remote, pair.remote_path, extra)
         if is_file:
             self._append_output(f"[preview] Detected file path, using parent directory with --include filter\n")
-        
+
         def on_done(rc: int):
             self._active_pair = None
             self._update_status("idle")
@@ -1103,12 +1555,13 @@ class RcloneGUI(tk.Tk):
             # Use adjusted source path and extra arguments
             src_path = f"{pair.remote}:{adjusted_src}" if adjusted_src else f"{pair.remote}:"
             rclone_service.bisync(
-                src_path, pair.dst(),
-                dry_run=True,
-                extra_args=adjusted_extra,
-                log_consumer=lambda x: self._append_output(x) if x is not None else None,
-                completion_callback=on_done
-            )
+                    src_path, pair.dst(),
+                    dry_run=True,
+                    extra_args=adjusted_extra,
+                    log_consumer=lambda x: self._append_output(x) if x is not None else None,
+                    completion_callback=on_done
+                    )
+
         threading.Thread(target=run_with_cb, daemon=True).start()
 
     def _init_pair(self, idx: int):
@@ -1116,16 +1569,16 @@ class RcloneGUI(tk.Tk):
             return
         pair = self.pairs[idx]
         self._append_output(f"\n[init] {pair.label()}\n")
-        
+
         extra = self._collect_extra_args()
         self._active_pair = idx
         self._update_status("running", [pair.label()])
-        
+
         # Adjust paths for files if needed (rclone bisync requires directories)
         adjusted_src, adjusted_extra, is_file = self._adjust_for_file_if_needed(pair.remote, pair.remote_path, extra)
         if is_file:
             self._append_output(f"[init] Detected file path, using parent directory with --include filter\n")
-        
+
         def on_done(rc: int):
             self._active_pair = None
             self._update_status("idle")
@@ -1142,12 +1595,13 @@ class RcloneGUI(tk.Tk):
             # Use adjusted source path and extra arguments
             src_path = f"{pair.remote}:{adjusted_src}" if adjusted_src else f"{pair.remote}:"
             rclone_service.bisync(
-                src_path, pair.dst(),
-                resync=True,
-                extra_args=adjusted_extra,
-                log_consumer=lambda x: self._append_output(x) if x is not None else None,
-                completion_callback=on_done
-            )
+                    src_path, pair.dst(),
+                    resync=True,
+                    extra_args=adjusted_extra,
+                    log_consumer=lambda x: self._append_output(x) if x is not None else None,
+                    completion_callback=on_done
+                    )
+
         threading.Thread(target=run_with_cb, daemon=True).start()
 
     def _sync_pair(self, idx: int):
@@ -1155,16 +1609,16 @@ class RcloneGUI(tk.Tk):
             return
         pair = self.pairs[idx]
         self._append_output(f"\n[sync] {pair.label()}\n")
-        
+
         extra = self._collect_extra_args()
         self._active_pair = idx
         self._update_status("running", [pair.label()])
-        
+
         # Adjust paths for files if needed (rclone bisync requires directories)
         adjusted_src, adjusted_extra, is_file = self._adjust_for_file_if_needed(pair.remote, pair.remote_path, extra)
         if is_file:
             self._append_output(f"[sync] Detected file path, using parent directory with --include filter\n")
-        
+
         def on_done(rc: int):
             self._active_pair = None
             self._update_status("idle")
@@ -1181,11 +1635,12 @@ class RcloneGUI(tk.Tk):
             # Use adjusted source path and extra arguments
             src_path = f"{pair.remote}:{adjusted_src}" if adjusted_src else f"{pair.remote}:"
             rclone_service.bisync(
-                src_path, pair.dst(),
-                extra_args=adjusted_extra,
-                log_consumer=lambda x: self._append_output(x) if x is not None else None,
-                completion_callback=on_done
-            )
+                    src_path, pair.dst(),
+                    extra_args=adjusted_extra,
+                    log_consumer=lambda x: self._append_output(x) if x is not None else None,
+                    completion_callback=on_done
+                    )
+
         threading.Thread(target=run_with_cb, daemon=True).start()
 
     # ---- systemd timer creation ----
@@ -1193,28 +1648,30 @@ class RcloneGUI(tk.Tk):
         pair = self.pairs[idx]
         # Hints and warnings
         messagebox.showinfo(
-            "Автосинхронизация (systemd)",
-            "Таймер будет периодически запускать rclone bisync.\n\n"
-            "Рекомендации по интервалу:\n"
-            "- ≥ 1m — безопасно для большинства случаев\n"
-            "- 30s — допустимо, но следите за нагрузкой\n"
-            "- 5–10s — не рекомендуется: высокая нагрузка и риск пересечений запусков\n",
-        )
+                "Автосинхронизация (systemd)",
+                "Таймер будет периодически запускать rclone bisync.\n\n"
+                "Рекомендации по интервалу:\n"
+                "- ≥ 1m — безопасно для большинства случаев\n"
+                "- 30s — допустимо, но следите за нагрузкой\n"
+                "- 5–10s — не рекомендуется: высокая нагрузка и риск пересечений запусков\n",
+                )
         # Ask interval
         default_interval = "1m"  # разумный минимум; 5-10s слишком часто для bisync
         interval = simpledialog.askstring(
-            title="systemd timer interval",
-            prompt="Укажите интервал запуска (например, 30s, 1m, 5m, 15m). По умолчанию 1m:",
-            initialvalue=default_interval,
-            parent=self,
-        )
+                title="systemd timer interval",
+                prompt="Укажите интервал запуска (например, 30s, 1m, 5m, 15m). По умолчанию 1m:",
+                initialvalue=default_interval,
+                parent=self,
+                )
         if not interval:
             return
         interval = interval.strip()
         # Simple validation
         import re
         if not re.fullmatch(r"\d+[smh]", interval):
-            messagebox.showerror("Интервал", "Неверный формат интервала. Используйте N[s|m|h], например: 30s, 1m, 5m, 1h")
+            messagebox.showerror("Интервал",
+                                 "Неверный формат интервала. Используйте N[s|m|h], например: 30s, 1m, 5m, 1h"
+                                 )
             return
         # Warn if too frequent
         if interval.endswith("s"):
@@ -1222,16 +1679,17 @@ class RcloneGUI(tk.Tk):
                 seconds = int(interval[:-1])
                 if seconds < 30:
                     if not messagebox.askyesno(
-                        "Частые запуски",
-                        "Интервал менее 30s может вызывать высокий расход ресурсов и конфликты. Продолжить?",
-                    ):
+                            "Частые запуски",
+                            "Интервал менее 30s может вызывать высокий расход ресурсов и конфликты. Продолжить?",
+                            ):
                         return
             except Exception:
                 pass
         # Compose rclone command
         extra = self._collect_extra_args()
         adj_path, adj_extra, is_file = self._adjust_for_file_if_needed(pair.remote, pair.remote_path, extra)
-        cmd_parts: List[str] = [RCLONE_BIN, "bisync", f"{pair.remote}:{adj_path}", pair.dst(), "-vv", "--stats-one-line"]
+        cmd_parts: List[str] = [RCLONE_BIN, "bisync", f"{pair.remote}:{adj_path}", pair.dst(), "-vv",
+                                "--stats-one-line"]
         cmd_parts += adj_extra
         exec_start = " ".join(shlex.quote(x) for x in cmd_parts)
 
@@ -1278,9 +1736,9 @@ class RcloneGUI(tk.Tk):
 
         # Enable timer
         cmds = [
-            ["systemctl", "--user", "daemon-reload"],
-            ["systemctl", "--user", "enable", "--now", timer_name],
-        ]
+                ["systemctl", "--user", "daemon-reload"],
+                ["systemctl", "--user", "enable", "--now", timer_name],
+                ]
         ok = True
         out_msgs: List[str] = []
         for c in cmds:
@@ -1290,10 +1748,14 @@ class RcloneGUI(tk.Tk):
                 ok = False
         if ok:
             note = " (для точечной синхронизации файла добавлен --force)" if is_file else ""
-            messagebox.showinfo("systemd", f"Создано и запущено: {timer_name}\nИнтервал: {interval}{note}\nУдалить таймер можно через контекстное меню пары → Remove systemd timer…")
+            messagebox.showinfo("systemd",
+                                f"Создано и запущено: {timer_name}\nИнтервал: {interval}{note}\nУдалить таймер можно через контекстное меню пары → Remove systemd timer…"
+                                )
             self._append_output(f"\n[systemd] Created {service_name} and {timer_name} (interval {interval})\n")
         else:
-            messagebox.showwarning("systemd", f"Не удалось активировать таймер. Проверьте systemd user session.\n\n{''.join(out_msgs)}")
+            messagebox.showwarning("systemd",
+                                   f"Не удалось активировать таймер. Проверьте systemd user session.\n\n{''.join(out_msgs)}"
+                                   )
 
     def _remove_systemd_timer(self, idx: int):
         pair = self.pairs[idx]
@@ -1308,8 +1770,8 @@ class RcloneGUI(tk.Tk):
             return
         # Disable timer
         cmds = [
-            ["systemctl", "--user", "disable", "--now", timer_name],
-        ]
+                ["systemctl", "--user", "disable", "--now", timer_name],
+                ]
         out_msgs: List[str] = []
         ok = True
         for c in cmds:
@@ -1383,7 +1845,7 @@ class RcloneGUI(tk.Tk):
             self.progress_bar.stop()
             self.progress_bar.configure(mode='determinate', value=0)
             self.active_ops_label.config(text="")
-        
+
         # Update scroll region to ensure all content is accessible
         self.main_canvas.update_idletasks()
         self.main_canvas.configure(scrollregion=self.main_canvas.bbox("all"))
@@ -1416,13 +1878,15 @@ class RcloneGUI(tk.Tk):
         if hasattr(self, 'output') and self.output:
             self.output.insert(tk.END, text)
             self.output.see(tk.END)
-            
+
             # Update scroll region when new content is added
             self.main_canvas.update_idletasks()
             self.main_canvas.configure(scrollregion=self.main_canvas.bbox("all"))
 
     def _save_log(self):
-        path = filedialog.asksaveasfilename(defaultextension=".log", filetypes=[("Log files", "*.log"), ("All files", "*.*")])
+        path = filedialog.asksaveasfilename(defaultextension=".log",
+                                            filetypes=[("Log files", "*.log"), ("All files", "*.*")]
+                                            )
         if not path:
             return
         try:
@@ -1461,9 +1925,9 @@ class RcloneGUI(tk.Tk):
         # bisync available?
         if not rclone_service.supports_bisync():
             messagebox.showwarning(
-                "rclone bisync",
-                "В вашей версии rclone может отсутствовать команда bisync. Обновите rclone до актуальной версии.",
-            )
+                    "rclone bisync",
+                    "В вашей версии rclone может отсутствовать команда bisync. Обновите rclone до актуальной версии.",
+                    )
         # finally list root
         self._refresh_remotes()
         self._refresh_remote_list()
@@ -1478,44 +1942,44 @@ class RcloneGUI(tk.Tk):
         """Удаляет дубликаты пар, сохраняя порядок и последние статусы"""
         seen_keys = set()
         unique_pairs = []
-        
+
         # Проходим по парам в обратном порядке, чтобы сохранить последние статусы
         for pair in reversed(pairs):
             key = pair.key()
             if key not in seen_keys:
                 seen_keys.add(key)
                 unique_pairs.insert(0, pair)  # Вставляем в начало для сохранения порядка
-        
+
         return unique_pairs
 
     def _pair_to_dict(self, pair: SyncPair) -> Dict[str, Any]:
         """Преобразует SyncPair в словарь для сохранения"""
         return {
-            "remote": pair.remote,
-            "remote_path": pair.remote_path,
-            "local_path": pair.local_path,
-            "preview_completed": pair.preview_completed,
-            "init_completed": pair.init_completed,
-            "first_sync_completed": pair.first_sync_completed
-        }
+                "remote"              : pair.remote,
+                "remote_path"         : pair.remote_path,
+                "local_path"          : pair.local_path,
+                "preview_completed"   : pair.preview_completed,
+                "init_completed"      : pair.init_completed,
+                "first_sync_completed": pair.first_sync_completed
+                }
 
     def _save_pairs_to_config(self) -> None:
         """Сохраняет пары в конфигурацию с дедупликацией"""
         try:
             # Дедупликация перед сохранением
             unique_pairs = self._deduplicate_pairs(self.pairs)
-            
+
             # Преобразование в словари
             data = [self._pair_to_dict(p) for p in unique_pairs]
-            
+
             # Сохранение через config_manager
             config_manager.save_pairs(data)
-            
+
             # Логирование операции
             if len(unique_pairs) != len(self.pairs):
                 removed_count = len(self.pairs) - len(unique_pairs)
                 self._append_output(f"[info] Removed {removed_count} duplicate pairs before saving\n")
-            
+
         except Exception as e:
             self._append_output(f"[error] Failed to save config: {e}\n")
 
@@ -1526,54 +1990,54 @@ class RcloneGUI(tk.Tk):
         except Exception as e:
             self._append_output(f"[error] Failed to load config: {e}\n")
             data = []
-        
+
         if not data:
             return
-        
+
         # Очищаем существующие пары
         self.pairs.clear()
-        
+
         # Загружаем пары, пропуская дубликаты
         seen_keys = set()
         loaded_count = 0
         duplicate_count = 0
-        
+
         for pd in data:
             try:
                 # Создаем ключ для проверки уникальности
                 key = f"{pd.get('remote', '')}|{pd.get('remote_path', '')}|{pd.get('local_path', '')}"
-                
+
                 # Пропускаем дубликаты
                 if key in seen_keys:
                     duplicate_count += 1
                     continue
                 seen_keys.add(key)
-                
+
                 # Создаем объект SyncPair с загруженными статусами
                 p = SyncPair(
-                    remote=str(pd.get("remote", DEFAULT_REMOTE_NAME)),
-                    remote_path=str(pd.get("remote_path", "")),
-                    local_path=str(pd.get("local_path", os.path.expanduser("~/YandexDisk"))),
-                    preview_completed=bool(pd.get("preview_completed", False)),
-                    init_completed=bool(pd.get("init_completed", False)),
-                    first_sync_completed=bool(pd.get("first_sync_completed", False))
-                )
+                        remote=str(pd.get("remote", DEFAULT_REMOTE_NAME)),
+                        remote_path=str(pd.get("remote_path", "")),
+                        local_path=str(pd.get("local_path", os.path.expanduser("~/YandexDisk"))),
+                        preview_completed=bool(pd.get("preview_completed", False)),
+                        init_completed=bool(pd.get("init_completed", False)),
+                        first_sync_completed=bool(pd.get("first_sync_completed", False))
+                        )
                 self.pairs.append(p)
                 loaded_count += 1
-                
+
             except Exception as e:
                 self._append_output(f"[error] Failed to load pair: {e}\n")
                 continue
-        
+
         # Логируем результаты загрузки
         if duplicate_count > 0:
             self._append_output(f"[info] Loaded {loaded_count} pairs, skipped {duplicate_count} duplicates\n")
         else:
             self._append_output(f"[info] Loaded {loaded_count} pairs from configuration\n")
-        
+
         # Обновляем отображение
         self._update_pairs_display()
-        
+
         # Если были дубликаты, сохраняем очищенную конфигурацию
         if duplicate_count > 0:
             self._append_output(f"[info] Cleaning up configuration file...\n")
@@ -1592,6 +2056,7 @@ class RcloneGUI(tk.Tk):
         lb.pack(fill=tk.BOTH, expand=True)
         btns = ttk.Frame(frm)
         btns.pack(fill=tk.X, pady=6)
+
         def use_selected():
             sel = lb.curselection()
             if not sel:
@@ -1607,8 +2072,11 @@ class RcloneGUI(tk.Tk):
                 pass
             self._refresh_remote_list()
             win.destroy()
+
         ttk.Button(btns, text="Use selected", command=use_selected).pack(side=tk.LEFT, padx=4)
-        ttk.Button(btns, text="Refresh", command=lambda: self._refresh_listbox_with_remotes(lb)).pack(side=tk.LEFT, padx=4)
+        ttk.Button(btns, text="Refresh", command=lambda: self._refresh_listbox_with_remotes(lb)).pack(side=tk.LEFT,
+                                                                                                      padx=4
+                                                                                                      )
         ttk.Button(btns, text="Close", command=win.destroy).pack(side=tk.RIGHT, padx=4)
 
     def _refresh_listbox_with_remotes(self, lb: tk.Listbox):
@@ -1624,12 +2092,12 @@ class RcloneGUI(tk.Tk):
             if not data:
                 self._append_output("[info] No configuration data to clean up\n")
                 return
-            
+
             # Подсчитываем дубликаты
             seen_keys = set()
             unique_data = []
             duplicate_count = 0
-            
+
             for pd in data:
                 key = f"{pd.get('remote', '')}|{pd.get('remote_path', '')}|{pd.get('local_path', '')}"
                 if key in seen_keys:
@@ -1637,17 +2105,17 @@ class RcloneGUI(tk.Tk):
                     continue
                 seen_keys.add(key)
                 unique_data.append(pd)
-            
+
             if duplicate_count > 0:
                 # Сохраняем очищенную конфигурацию
                 config_manager.save_pairs(unique_data)
                 self._append_output(f"[info] Cleaned up {duplicate_count} duplicate pairs from configuration\n")
-                
+
                 # Перезагружаем пары в интерфейсе
                 self._load_pairs_from_config()
             else:
                 self._append_output("[info] No duplicates found in configuration\n")
-                
+
         except Exception as e:
             self._append_output(f"[error] Failed to cleanup configuration: {e}\n")
 
